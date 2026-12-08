@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中風移動能力與姿勢控制知識庫｜吱吱復健</title>
+<style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-warm: #F3EFE7;
+  --border: #E5DDD0;
+  --ink: #1F2825;
+  --ink-muted: #55615C;
+  --teal: #2B5D5A;
+  --teal-dark: #1E4441;
+  --teal-soft: #EBF3F2;
+  --terra: #A85B32;
+  --terra-soft: #FBF3EA;
+  --alert: #9B2C2C;
+  --alert-soft: #FDF2F2;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(31, 40, 37, 0.05);
+  --shadow-lg: 0 12px 32px rgba(31, 40, 37, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--terra); }
+button { font-family: inherit; cursor: pointer; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  cursor: pointer;
+}
+.brand-title { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.nav-btn:hover { color: var(--teal); background: var(--teal-soft); }
+.nav-btn.active { background: var(--teal); color: #FFFFFF; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.drawer-toggle:hover { border-color: var(--teal); color: var(--teal); }
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.mobile-nav-panel {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 20px 16px;
+}
+.mobile-nav-panel.open { display: flex; flex-direction: column; gap: 8px; }
+.mobile-nav-panel .nav-btn { text-align: left; border-radius: var(--radius-sm); }
+
+/* Return bar */
+.return-bar {
+  display: none;
+  background: var(--terra-soft);
+  border-bottom: 1px solid #E7CEB5;
+  padding: 8px 20px;
+  font-size: 13.5px;
+}
+.return-bar.visible { display: block; }
+.return-bar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.return-btn {
+  border: 1px solid var(--terra);
+  background: var(--surface);
+  color: var(--terra);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.return-btn:hover { background: var(--terra); color: #fff; }
+
+/* Main container */
+.main-wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 56px; }
+
+/* Hero */
+.hero-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero-box h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; color: var(--ink); }
+.hero-lead { margin: 0; color: var(--ink-muted); font-size: 15.5px; max-width: 820px; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.entry-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+.entry-num { font-size: 12px; font-weight: 700; color: var(--terra); letter-spacing: 0.04em; }
+.entry-title { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0; }
+.entry-q { font-size: 13.5px; font-weight: 600; color: var(--teal); margin: 0; }
+.entry-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mini-pill { font-size: 12px; background: var(--surface-warm); color: var(--ink-muted); padding: 2px 9px; border-radius: 999px; }
+
+.topic-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+.topic-chip:hover { border-color: var(--terra); background: var(--terra-soft); }
+.topic-chip strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+.topic-chip span { font-size: 12.5px; color: var(--ink-muted); display: block; line-height: 1.45; }
+
+/* Section Header & Subtabs */
+.page-head { margin-bottom: 18px; }
+.page-head h2 { margin: 0 0 6px; font-size: 23px; color: var(--ink); }
+.page-head p { margin: 0; color: var(--ink-muted); font-size: 14.5px; }
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface-warm);
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.subtab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+}
+.subtab-btn:hover { background: var(--surface); color: var(--teal); }
+.subtab-btn.active { background: var(--teal); color: #FFFFFF; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 84px;
+}
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card h3 { margin: 0; font-size: 18px; color: var(--ink); line-height: 1.4; }
+.card h4 { margin: 16px 0 8px; font-size: 15.5px; color: var(--teal-dark); }
+.card p { margin: 0 0 10px; }
+.card ul, .card ol { margin: 6px 0 12px; padding-left: 20px; }
+.card li { margin-bottom: 6px; }
+
+/* Tier badges */
+.tier-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tier { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tier-mech { background: #EBF3F2; color: #1E4441; }
+.tier-evid { background: #E8F1FA; color: #1E4D7B; }
+.tier-cons { background: #F1ECF8; color: #543782; }
+.tier-hypo { background: #FBF3EA; color: #8A4620; }
+.tier-desg { background: #F3EFE7; color: #4C534E; }
+
+.save-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.save-btn:hover { border-color: var(--teal); color: var(--teal); }
+.save-btn.saved { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+
+/* Callouts */
+.callout {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-soft);
+  padding: 13px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+  font-size: 14.5px;
+}
+.callout-warn { border-left-color: var(--terra); background: var(--terra-soft); }
+.callout-alert { border-left-color: var(--alert); background: var(--alert-soft); color: #5C1A1A; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-warm); font-weight: 700; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* Cross-links */
+.xlink-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.xlink-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+.xlink-btn {
+  border: 1px solid #C6D8D6;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.xlink-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* Accordion */
+details.acc-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin-bottom: 10px;
+  overflow: hidden;
+  scroll-margin-top: 84px;
+}
+details.acc-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FCFBF8;
+}
+details.acc-item summary::-webkit-details-marker { display: none; }
+details.acc-item summary::after { content: "+"; font-size: 18px; color: var(--teal); font-weight: 700; }
+details.acc-item[open] summary::after { content: "−"; }
+details.acc-item[open] summary { border-bottom: 1px solid var(--border); background: var(--teal-soft); }
+.acc-body { padding: 16px; font-size: 14.5px; }
+
+.train-box {
+  background: #F6FAF9;
+  border: 1px solid #C6D8D6;
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  margin-top: 10px;
+}
+.train-box strong { color: var(--teal-dark); }
+
+/* Interactive widgets */
+.widget-box {
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.choice-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+.choice-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.choice-chip.terra.active { background: var(--terra); border-color: var(--terra); }
+.widget-result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.metric-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.metric-tile {
+  background: var(--teal-soft);
+  border: 1px solid #C6D8D6;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.metric-tile.error { background: var(--alert-soft); border-color: #E2B4B4; }
+.metric-tile .m-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+.metric-tile .m-val { font-size: 22px; font-weight: 800; color: var(--teal-dark); margin: 2px 0; }
+.metric-tile.error .m-val { color: var(--alert); font-size: 17px; }
+.metric-tile .m-note { font-size: 12.5px; color: var(--ink-muted); }
+
+.svg-figure {
+  background: #FCFBF8;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin: 12px 0;
+  text-align: center;
+}
+.svg-caption { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; }
+
+.step-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.step-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; }
+.step-tag { font-size: 11.5px; font-weight: 700; color: var(--terra); display: block; margin-bottom: 3px; }
+.step-box strong { font-size: 14.5px; display: block; margin-bottom: 3px; }
+.step-box span { font-size: 13px; color: var(--ink-muted); display: block; }
+
+/* Drawer */
+.drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(31, 40, 37, 0.35); z-index: 200; }
+.drawer-backdrop.open { display: block; }
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92vw);
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index: 210;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.drawer-panel.open { transform: translateX(0); }
+.drawer-head {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawer-head h3 { margin: 0; font-size: 16.5px; }
+.drawer-close { border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 14px 18px; }
+.privacy-note { font-size: 12px; color: var(--ink-muted); background: var(--surface-warm); padding: 8px 10px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+.saved-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-item-link { border: none; background: none; padding: 0; text-align: left; color: var(--teal-dark); font-weight: 600; font-size: 13.5px; }
+.saved-item-link:hover { text-decoration: underline; }
+.saved-item-meta { font-size: 11.5px; color: var(--ink-muted); display: block; margin-top: 2px; }
+.remove-item-btn { border: none; background: none; color: var(--ink-muted); font-size: 12px; padding: 2px 6px; }
+.remove-item-btn:hover { color: var(--alert); }
+.notes-area {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--ink);
+}
+.drawer-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; }
+.btn-primary { flex: 1; border: none; background: var(--teal); color: #fff; font-size: 13.5px; font-weight: 600; padding: 9px 12px; border-radius: var(--radius-sm); }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: var(--radius-sm); }
+.btn-ghost.confirming { border-color: var(--alert); color: var(--alert); background: var(--alert-soft); }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 300;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Footer */
+.site-footer { margin-top: 40px; border-top: 1px solid var(--border); background: var(--surface-warm); padding: 28px 20px 24px; }
+.footer-inner { max-width: 1140px; margin: 0 auto; }
+.footer-brand { margin-bottom: 14px; }
+.footer-brand strong { font-size: 15px; color: var(--ink); display: block; }
+.footer-brand span { font-size: 13px; color: var(--ink-muted); }
+.footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.footer-card { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+.footer-card h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--teal); text-decoration: underline; }
+.footer-disclaimer { border-top: 1px solid var(--border); padding-top: 14px; font-size: 12px; color: var(--ink-muted); line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .main-nav { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid, .metric-pair, .step-row { grid-template-columns: 1fr; }
+  .hero-box { padding: 22px 20px; }
+  .hero-box h1 { font-size: 23px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-block" id="brandHome" role="button" tabindex="0">
+      <span class="brand-title">中風移動能力與姿勢控制知識庫</span>
+      <span class="brand-sub">從身體能力、動作控制到真實生活中的移動</span>
+    </div>
+    <nav class="main-nav" aria-label="主要導覽">
+      <button class="nav-btn active" data-tab="home">首頁</button>
+      <button class="nav-btn" data-tab="understand">理解動作</button>
+      <button class="nav-btn" data-tab="mobility">功能性移動</button>
+      <button class="nav-btn" data-tab="training">設計訓練</button>
+      <button class="nav-btn" data-tab="evidence">專業依據</button>
+    </nav>
+    <div class="header-actions">
+      <button class="drawer-toggle" id="openDrawerBtn" type="button">
+        重點複習 <span class="badge-count" id="savedCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">選單 ☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav-panel" id="mobileNavPanel">
+    <button class="nav-btn active" data-tab="home">首頁</button>
+    <button class="nav-btn" data-tab="understand">理解動作｜身體為什麼這樣動？</button>
+    <button class="nav-btn" data-tab="mobility">功能性移動｜這個動作怎麼完成？</button>
+    <button class="nav-btn" data-tab="training">設計訓練｜今天可以怎麼練？</button>
+    <button class="nav-btn" data-tab="evidence">專業依據｜實證與評量依據</button>
+  </div>
+</header>
+
+<div class="return-bar" id="returnBar">
+  <div class="return-bar-inner">
+    <span id="returnText">目前檢視關聯主題</span>
+    <button class="return-btn" id="returnBtn" type="button">← 返回上一閱讀位置</button>
+  </div>
+</div>
+
+<main class="main-wrap" id="appRoot"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>吱吱復健｜楊昀霖 職能治療師</strong>
+      <span>把神經復健的動作科學，轉成治療師與家庭都用得上的臨床參考。</span>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-card">
+        <h4>復健指南與線上課程</h4>
+        <ul class="footer-links">
+          <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener">中風復健全指南</a></li>
+          <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener">巴金森氏症復健指南</a></li>
+          <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener">中風上肢復健線上課程</a></li>
+        </ul>
+      </div>
+      <div class="footer-card">
+        <h4>出版書籍、輔具與影音</h4>
+        <ul class="footer-links">
+          <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener">出版書籍《中風復健這樣做》</a></li>
+          <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener">吱吱復健蝦皮賣場</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLYhYZRJq80tqVBohsxQh9XkC1cUZw-QXT" target="_blank" rel="noopener">YouTube 復健教學播放清單</a></li>
+        </ul>
+      </div>
+      <div class="footer-card">
+        <h4>聯絡與官方資源</h4>
+        <ul class="footer-links">
+          <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener">吱吱復健官方 LINE</a></li>
+          <li><a href="https://reliveot.github.io/card/" target="_blank" rel="noopener">治療師名片與全部連結</a></li>
+          <li><a href="https://relive.tw/" target="_blank" rel="noopener">吱吱復健官方網站</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      臨床免責聲明：本網站為職能治療與復健專業人員之臨床參考與教學整理。實際評估、診斷、矯具調校與運動處方仍須由合格醫療專業人員依個案病史、神經狀態與安全條件個別化決定；若出現突發嚴重頭暈、複視、胸痛、急性無力惡化或其他急症警訊，請立即停止活動並啟動緊急醫療評估。
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer-panel" id="drawerPanel" aria-label="重點複習筆記區">
+  <div class="drawer-head">
+    <h3>重點複習筆記區</h3>
+    <button class="drawer-close" id="closeDrawerBtn" type="button">關閉</button>
+  </div>
+  <div class="drawer-body">
+    <div class="privacy-note">
+      筆記僅儲存於本機瀏覽器（localStorage），不會上傳至外部伺服器；請勿輸入任何個案姓名、病歷號等個人識別資訊。
+    </div>
+    <div id="savedList"></div>
+    <label for="freeNotes" style="display:block;font-size:13px;font-weight:700;margin:14px 0 6px;">隨手補充（臨床備忘）</label>
+    <textarea id="freeNotes" class="notes-area" placeholder="記錄想回頭確認的動作假設、量表或訓練條件調整..."></textarea>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn-primary" id="copyNotesBtn" type="button">複製重點文字</button>
+    <button class="btn-ghost" id="clearNotesBtn" type="button">清空全部</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "stroke_mobility_v2_review";
+  const TAB_LABELS = {
+    home: "首頁",
+    understand: "理解動作",
+    mobility: "功能性移動",
+    training: "設計訓練",
+    evidence: "專業依據"
+  };
+
+  const state = {
+    tab: "home",
+    sub: {
+      understand: "strength",
+      mobility: "bed",
+      training: "directions",
+      evidence: "approaches"
+    },
+    trainDir: "d1",
+    trunkGoal: "active",
+    reachPosture: "sit",
+    reachDir: "lat",
+    gradeTask: "sts",
+    gradeAdj: "height",
+    dtMotor: "stand",
+    dtCog: "mid",
+    dtMode: "cog",
+    facLevel: "fac02",
+    openAcc: { "acc-bed-1": true, "acc-walk-1": true },
+    historyStack: [],
+    saved: [],
+    notes: "",
+    confirmClear: false
+  };
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.saved)) state.saved = parsed.saved;
+        if (typeof parsed.notes === "string") state.notes = parsed.notes;
+      }
+    } catch (e) {}
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        saved: state.saved,
+        notes: state.notes
+      }));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2100);
+  }
+
+  function tierBadge(type, label) {
+    const map = { mech: "tier-mech", evid: "tier-evid", cons: "tier-cons", hypo: "tier-hypo", desg: "tier-desg" };
+    return `<span class="tier ${map[type] || "tier-desg"}">${label}</span>`;
+  }
+
+  function saveButtonHtml(id, title, tab, sub, extra) {
+    const isSaved = state.saved.some(item => item.id === id);
+    const dirAttr = extra && extra.trainDir ? ` data-save-dir="${extra.trainDir}"` : "";
+    const anchorAttr = extra && extra.anchor ? ` data-save-anchor="${extra.anchor}"` : ` data-save-anchor="${id}"`;
+    return `<button class="save-btn ${isSaved ? "saved" : ""}" type="button" data-save-id="${id}" data-save-title="${title}" data-save-tab="${tab}" data-save-sub="${sub}"${dirAttr}${anchorAttr}>${isSaved ? "★ 已加入複習" : "☆ 加入複習"}</button>`;
+  }
+
+  function xlinkHtml(links) {
+    if (!links || !links.length) return "";
+    const btns = links.map(l => {
+      const dirAttr = l.trainDir ? ` data-jump-dir="${l.trainDir}"` : "";
+      const anchorAttr = l.anchor ? ` data-jump-anchor="${l.anchor}"` : "";
+      return `<button class="xlink-btn" type="button" data-jump-tab="${l.tab}" data-jump-sub="${l.sub}" data-jump-label="${l.label}"${dirAttr}${anchorAttr}>${l.label} →</button>`;
+    }).join("");
+    return `<div class="xlink-row"><span class="xlink-label">關聯知識探索：</span>${btns}</div>`;
+  }
+
+  function snapshotState() {
+    return {
+      tab: state.tab,
+      sub: Object.assign({}, state.sub),
+      trainDir: state.trainDir,
+      trunkGoal: state.trunkGoal,
+      gradeTask: state.gradeTask,
+      gradeAdj: state.gradeAdj,
+      dtMotor: state.dtMotor,
+      dtCog: state.dtCog,
+      dtMode: state.dtMode,
+      facLevel: state.facLevel,
+      openAcc: Object.assign({}, state.openAcc),
+      scrollY: window.scrollY
+    };
+  }
+
+  function navigate(tab, sub, opts) {
+    const o = opts || {};
+    if (o.pushReturn) {
+      state.historyStack.push(snapshotState());
+      document.getElementById("returnText").textContent = `目前檢視：${o.label || TAB_LABELS[tab] || ""}`;
+      document.getElementById("returnBar").classList.add("visible");
+    } else if (tab === "home") {
+      state.historyStack = [];
+      document.getElementById("returnBar").classList.remove("visible");
+    }
+    state.tab = tab;
+    if (sub && state.sub.hasOwnProperty(tab)) state.sub[tab] = sub;
+    if (o.trainDir) state.trainDir = o.trainDir;
+    if (o.gradeTask) { state.gradeTask = o.gradeTask; state.gradeAdj = o.gradeAdj || "height"; }
+    document.getElementById("mobileNavPanel").classList.remove("open");
+    render();
+    if (o.anchor) {
+      const el = document.getElementById(o.anchor);
+      if (el) {
+        if (el.tagName === "DETAILS") { el.open = true; state.openAcc[o.anchor] = true; }
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function accOpenAttr(id) {
+    return state.openAcc[id] ? " open" : "";
+  }
+
+  function renderHome() {
+    return `
+      <section class="hero-box">
+        <span class="eyebrow">吱吱復健｜中風職能治療專業知識庫</span>
+        <h1>中風移動能力與姿勢控制知識庫</h1>
+        <p class="hero-lead">中風後的移動困難很少只是「哪一塊肌肉沒力」。從床上翻身、坐姿控制、起坐轉位到社區步行，背後涉及肌肉出力與發力速度、軀幹與骨盆協調、平衡與前庭感覺，以及真實環境的共同作用。四個方向無須依序閱讀，可直接從眼前個案遇到的問題切入。</p>
+      </section>
+
+      <div class="grid-2" style="margin-bottom:26px;">
+        <button class="entry-card" type="button" data-nav-tab="understand" data-nav-sub="strength">
+          <span class="entry-num">方向 01</span>
+          <h2 class="entry-title">理解動作</h2>
+          <p class="entry-q">身體為什麼這樣動？</p>
+          <p class="entry-desc">從肌肉出力四面向與發力速度，到軀幹骨盆生物力學、Horak 六大平衡系統、前庭頭暈與側推症。</p>
+          <div class="pill-row">
+            <span class="mini-pill">肌力與發力速度</span><span class="mini-pill">軀幹與骨盆</span><span class="mini-pill">姿勢與平衡</span><span class="mini-pill">感覺與頭暈</span><span class="mini-pill">動作控制</span><span class="mini-pill">心肺適能</span>
+          </div>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="mobility" data-nav-sub="bed">
+          <span class="entry-num">方向 02</span>
+          <h2 class="entry-title">功能性移動</h2>
+          <p class="entry-q">這個動作怎麼完成？卡關怎麼練？</p>
+          <p class="entry-desc">依床上、坐姿、起身站立轉位、步行代償步態與輪椅地板五大情境，拆解困難假設、調整線索與具體練習。</p>
+          <div class="pill-row">
+            <span class="mini-pill">床上活動</span><span class="mini-pill">坐姿活動</span><span class="mini-pill">起身站立與轉位</span><span class="mini-pill">步行與代償步態</span><span class="mini-pill">輪椅與地板</span>
+          </div>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="training" data-nav-sub="directions">
+          <span class="entry-num">方向 03</span>
+          <h2 class="entry-title">設計訓練</h2>
+          <p class="entry-q">今天可以怎麼練、怎麼調難度？</p>
+          <p class="entry-desc">七大訓練方向與阻力處方、動作學習與回饋、四任務互動分級工具、雙重任務設計器與完整 FITT-VP 有氧處方。</p>
+          <div class="pill-row">
+            <span class="mini-pill">七大訓練方向</span><span class="mini-pill">多任務分級</span><span class="mini-pill">動作學習</span><span class="mini-pill">雙重任務</span><span class="mini-pill">有氧處方</span>
+          </div>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="evidence" data-nav-sub="approaches">
+          <span class="entry-num">方向 04</span>
+          <h2 class="entry-title">專業依據</h2>
+          <p class="entry-q">這些方法的實證與評量依據是什麼？</p>
+          <p class="entry-desc">八大治療取向、輔具與復健科技實證索引、SRRR3 核心評量工具分流，以及獨立可追溯之臨床指引與文獻庫。</p>
+          <div class="pill-row">
+            <span class="mini-pill">八大治療取向</span><span class="mini-pill">輔具與科技</span><span class="mini-pill">SRRR3 評量</span><span class="mini-pill">獨立文獻庫</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>常用臨床專題快速入口</h3></div>
+        <div class="grid-3">
+          <button class="topic-chip" type="button" data-nav-tab="understand" data-nav-sub="strength">
+            <strong>肌力與出力</strong>
+            <span>四面向整合、收縮方式、發力速度與阻力處方</span>
+          </button>
+          <button class="topic-chip" type="button" data-nav-tab="understand" data-nav-sub="trunk">
+            <strong>軀幹與骨盆</strong>
+            <span>五方向動作對照、COM/COP/BOS 與核心控制</span>
+          </button>
+          <button class="topic-chip" type="button" data-nav-tab="understand" data-nav-sub="balance">
+            <strong>姿勢與平衡</strong>
+            <span>Horak 六系統、感覺整合、頭暈紅旗與側推症</span>
+          </button>
+          <button class="topic-chip" type="button" data-nav-tab="mobility" data-nav-sub="walk">
+            <strong>代償步態</strong>
+            <span>七類步態觀察、多重假設與具體訓練切入點</span>
+          </button>
+          <button class="topic-chip" type="button" data-nav-tab="training" data-nav-sub="dualtask">
+            <strong>雙重任務</strong>
+            <span>雙軸設計器、優先策略、四格判讀與 DTC 計算</span>
+          </button>
+          <button class="topic-chip" type="button" data-nav-tab="training" data-nav-sub="aerobic">
+            <strong>有氧運動</strong>
+            <span>完整 FITT-VP、HRR 計算、安全監測與非步行方案</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderUnderstand() {
+    const cur = state.sub.understand;
+    const tabs = [
+      { id: "strength", label: "肌力與發力速度" },
+      { id: "trunk", label: "軀幹與骨盆" },
+      { id: "balance", label: "姿勢與平衡" },
+      { id: "sensory", label: "感覺、前庭與空間" },
+      { id: "control", label: "動作控制與協調" },
+      { id: "cardio", label: "心肺適能" }
+    ];
+    let body = "";
+
+    if (cur === "strength") {
+      body = `
+        <div class="card" id="u-str-4dim">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>肌肉出力與動作控制的四個整合面向</h3>
+            </div>
+            ${saveButtonHtml("u-str-4dim", "肌肉出力四個整合面向", "understand", "strength")}
+          </div>
+          <p>臨床表現不是單靠「力量夠不夠」決定，而是以下四個彼此影響的面向共同作用的結果（並同步受患側與非患側肌力、肌肉長度、疲勞、關節活動度與疼痛影響）：</p>
+          <div class="grid-4">
+            <div class="widget-result"><strong>1. 出力方式</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">向心縮短、等長維持、離心延長，決定推進、穩定或減速角色。</p></div>
+            <div class="widget-result"><strong>2. 出力表現</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">最大肌力、發力速度（RFD／RTD）、功率與肌耐力。</p></div>
+            <div class="widget-result"><strong>3. 出力控制</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">運動單位募集、力量調節、活化時序與協同／共同收縮。</p></div>
+            <div class="widget-result"><strong>4. 影響條件</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">肌肉長度、關節角度與力臂、雙側肌力、疲勞、張力與疼痛。</p></div>
+          </div>
+        </div>
+
+        <div class="card" id="u-str-rfd">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>除了「肌力」跟「耐力」，為什麼還要懂發力速度（RFD）與功率？</h3>
+            </div>
+            ${saveButtonHtml("u-str-rfd", "最大肌力、發力速度、功率與耐力對照", "understand", "strength")}
+          </div>
+          <p>臨床上最常測的是「夠不夠力（最大肌力）」跟「撐不撐得久（肌耐力）」。但不少中風個案慢慢推阻力很有力，回到生活卻站得慢或在突然失衡時反應吃力——除了平衡與感覺因素外，也常涉及<strong>短時間內快速建立力量（RFD／RTD）</strong>與<strong>有力又夠快地完成動作（功率 Power）</strong>。</p>
+          <div class="svg-figure">
+            <svg viewBox="0 0 560 190" width="100%" style="max-width:540px;height:auto;" aria-label="假想力量時間曲線概念示意圖">
+              <line x1="55" y1="155" x2="520" y2="155" stroke="#55615C" stroke-width="1.5"/>
+              <line x1="55" y1="20" x2="55" y2="155" stroke="#55615C" stroke-width="1.5"/>
+              <line x1="55" y1="42" x2="510" y2="42" stroke="#D5CCC0" stroke-dasharray="4 4"/>
+              <text x="10" y="46" font-size="11" fill="#55615C">最大肌力</text>
+              <text x="455" y="175" font-size="11" fill="#55615C">時間 (ms)</text>
+              <path d="M55,155 C85,150 110,50 165,42 L505,42" fill="none" stroke="#2B5D5A" stroke-width="3"/>
+              <path d="M55,155 C140,152 250,115 360,44 L505,42" fill="none" stroke="#A85B32" stroke-width="3" stroke-dasharray="6 4"/>
+              <text x="145" y="32" font-size="12" font-weight="700" fill="#2B5D5A">患者 A（較陡斜率：短時間內建立較高力量）</text>
+              <text x="235" y="130" font-size="12" font-weight="700" fill="#A85B32">患者 B（最大肌力相同，但爬升較慢）</text>
+            </svg>
+            <div class="svg-caption">假想示意曲線（非實際研究數據）。力量－時間曲線斜率反映 RFD，較慢的發力速率可能影響突發失衡時的反應能力，但跌倒與慢速動作仍受多系統共同影響（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/" target="_blank" rel="noopener">Maffiuletti et al., 2016</a>）。</div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>能力名稱</th><th>白話在問什麼？</th><th>生活中何時仰賴它？</th><th>臨床訓練切入點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>最大肌力</strong></td><td>最多扛得起多重？</td><td>從低椅或深沙發站起，推不推得動自身體重。</td><td>適度增加阻力或調低椅面，讓肌群承受足夠負荷。</td></tr>
+              <tr><td><strong>發力速度（RFD／RTD）</strong></td><td>短時間內力量建立得多快？</td><td>突發失衡、絆到門檻或公車煞車時，快速踩穩或跨出保護步。</td><td>在安全姿勢下練習「聽到口令即快速啟動出力」（等長快速出力可具高 RFD，但無明顯關節位移）。</td></tr>
+              <tr><td><strong>肌肉功率（Power）</strong></td><td>能不能有力又夠快地完成作功？</td><td>加速過馬路、順暢帶速度離椅起身（力量 × 速度）。</td><td>中低至中等安全負荷下練習有控制地加快起身或跨步速度（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198926/" target="_blank" rel="noopener">單組前後測 n=22</a> 顯示具改善步速潛力）。</td></tr>
+              <tr><td><strong>肌耐力</strong></td><td>能不能撐完整趟活動？</td><td>外出走 10 分鐘去市場，後半段會不會拖腳或軟腳。</td><td>可耐受負荷下提高重複次數或持續時間，觀察疲勞出現時點。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card" id="u-str-con">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>同一個肌群看懂向心、等長與離心收縮（以坐姿伸膝為例）</h3>
+            </div>
+            ${saveButtonHtml("u-str-con", "向心、等長與離心收縮比較", "understand", "strength")}
+          </div>
+          <p>肌肉主動產生張力時，依整體長度是縮短、大致維持或延長分為三種型態。<strong>離心收縮不是放鬆，也不是單純把動作做慢</strong>，橫橋與肌聯蛋白（titin）等結構元件皆可能參與主動伸展張力（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5299520/" target="_blank" rel="noopener">Hessel et al., 2017</a>）。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>比較面向</th><th>向心收縮（縮短）</th><th>等長收縮（大致不變）</th><th>離心收縮（延長）</th></tr></thead>
+            <tbody>
+              <tr><td>坐姿股四頭肌實例</td><td>主動出力縮短，把小腿抬起伸直</td><td>持續出力，把小腿穩穩停在半空</td><td>仍主動出力，在重力下延長控制小腿平順放下</td></tr>
+              <tr><td>外部機械作功</td><td>通常為正功</td><td>理想情況下接近零</td><td>通常為負功</td></tr>
+              <tr><td>最大產力潛力</td><td>通常較低</td><td>居中</td><td>通常較高</td></tr>
+              <tr><td>相同力量下能量成本</td><td>相對較高</td><td>依條件而異</td><td>通常較低</td></tr>
+              <tr><td>臨床常見用途</td><td>產生移動、推進</td><td>特定角度穩住關節</td><td>減速、緩衝、控制身體下降</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout callout-warn"><strong>中風臨床提醒：</strong>健康肌肉的離心產力潛力雖較高，但中風個案受神經募集、時序協調與感覺影響，在站到坐或下樓梯等真實任務中的離心控制並不一定優於向心控制。日常動作通常同時包含不同肌群的混合收縮。</div>
+        </div>
+
+        <div class="card" id="u-str-muscles">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>移動相關九大肌群角色（穩定不等於固定）</h3>
+            </div>
+            ${saveButtonHtml("u-str-muscles", "九大肌群功能與臨床提醒", "understand", "strength")}
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>肌群系統</th><th>在移動與承重中的常見角色</th><th>臨床觀察提醒</th></tr></thead>
+            <tbody>
+              <tr><td><strong>軀幹核心肌群</strong></td><td>調節脊柱與骨盆排列、傳遞力量，並依任務方向與速度參與 APA。</td><td>APA 隨任務與支撐變化，非固定預先收縮程序；穩定不等於僵硬鎖死。</td></tr>
+              <tr><td><strong>臀大肌</strong></td><td>坐到站推進、橋式抬臀、上樓推進與站到坐髖屈曲減速。</td><td>單測俯臥抬腿無法反映站立承重時的實際表現。</td></tr>
+              <tr><td><strong>臀中／臀小肌</strong></td><td>單腳承重與重心轉移時的額狀面骨盆控制。</td><td>重點在動態控制，而非要求所有動作骨盆始終保持水平。</td></tr>
+              <tr><td><strong>髖屈肌群</strong></td><td>步行擺盪前帶下肢、翻身與坐姿抬腳穿襪。</td><td>抬腿困難亦可能源於骨盆後傾、伸直協同或對側支撐不穩。</td></tr>
+              <tr><td><strong>股四頭肌</strong></td><td>承重吸震、起坐與上樓推進、站到坐與下樓控制。</td><td>承重膝穩定受地面反作用力與多肌群共同影響，膝過伸不可單歸因於此。</td></tr>
+              <tr><td><strong>膕旁肌群</strong></td><td>擺盪末期減速小腿；承重中協助髖伸展控制。</td><td>雙關節肌受髖膝角度共同影響；緊縮常伴隨坐姿骨盆後傾。</td></tr>
+              <tr><td><strong>踝背屈肌群</strong></td><td>擺盪期足部淨空；足跟著地初期控制足底平順放下。</td><td>拖腳須同步檢視小腿張力、跟腱長度與近端髖膝屈曲。</td></tr>
+              <tr><td><strong>比目魚肌 vs. 腓腸肌</strong></td><td><strong>比目魚肌</strong>（單關節）透過控制脛骨前移影響膝力矩；<strong>腓腸肌</strong>（雙關節）跨膝踝耦合；兩者於末期協助推進。</td><td>過緊會限制脛骨前移，影響起坐與支撐期膝控制。</td></tr>
+              <tr><td><strong>足底與踝內外翻肌</strong></td><td>調節足弓、適應地面與承重期踝足動態穩定。</td><td>內外翻失衡會增加赤腳或轉向時的扭傷風險。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card" id="u-str-diff">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("hypo", "臨床假設")}</div>
+              <h3>八種「看起來沒力或失控」的四欄式臨床推理表</h3>
+            </div>
+            ${saveButtonHtml("u-str-diff", "八種出力困難四欄式推理表", "understand", "strength")}
+          </div>
+          <p>改變一項條件後表現改善，代表獲得新的<strong>支持線索</strong>，但因單一調整常同時改變平衡、承重比例、力矩、感覺與安全感，不可直接證實單一病因。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>觀察到的現象</th><th>可能涉及的機制（待驗證）</th><th>可以改變的條件</th><th>結果如何解讀</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 站到坐接近椅面突加速跌坐</strong></td><td>離心控制、軀幹骨盆協調、踝背屈受限、座椅定位覺、恐懼、椅過低。</td><td>調高椅面、視覺確認椅緣、足位調整、輕扶或引導前傾。</td><td>調高或前傾改善表示降低力矩與軌跡有幫助，仍未單獨排除恐懼或本體覺。</td></tr>
+              <tr><td><strong>2. 坐到站難以離椅</strong></td><td>前傾動量不足、足位過前、患腳逃避、伸肌推力或 RFD 不足、椅低軟。</td><td>雙足後收、調高硬椅、前傾提示。</td><td>改力臂即能起代表原力矩門檻過高；仍起不來再估推進力與單側限制。</td></tr>
+              <tr><td><strong>3. 站立承重患膝突軟腳</strong></td><td>微屈控制不足、臀／小腿協同不足、本體覺差、疼痛抑制、疲勞。</td><td>鏡子視覺回饋、調整承重比例、輕扶支撐。</td><td>視覺下穩定提示本體覺線索；外撐亦降負荷，仍須區分肌力比重。</td></tr>
+              <tr><td><strong>4. 站立或步行膝過伸</strong></td><td>股四頭肌無力鎖死、蹠屈張力或攣縮、GRF 偏移、踝足排列、本體覺缺損。</td><td>測被動踝背屈、調鞋跟或矯具排列、輕微屈膝提示。</td><td>多因素疊加；若被動背屈受限明顯，機械與張力不可忽略。</td></tr>
+              <tr><td><strong>5. 單腳承重對側骨盆下墜</strong></td><td>臀中／小肌無力或延遲、軀幹側向控制、髖內收張力、髖痛閃避。</td><td>輕觸支撐、調整跨步速度與初始腳寬。</td><td>降速或輕扶改善提示時序或額狀面負荷過高，未排除疼痛閃避。</td></tr>
+              <tr><td><strong>6. 步行擺盪拖腳擦地</strong></td><td>踝背屈無力、蹠屈張力／跟腱緊、髖膝屈起動不足、支撐側骨盆下墜。</td><td>放慢步速、抬膝提示、檢查支撐側骨盆穩定。</td><td>抬膝提示即改善代表問題不只在踝背屈，須分節檢核。</td></tr>
+              <tr><td><strong>7. 床上肌力不錯但站立使不上力</strong></td><td>支撐面縮小、角度與長度張力變、承重控制不同、異常協同、焦慮。</td><td>站姿雙手輕扶高桌、改變腳寬或部分減重。</td><td>外撐改善代表減輕平衡／負荷／恐懼有助表現，不可單歸因單一系統。</td></tr>
+              <tr><td><strong>8. 啟動極慢、用力即全身僵硬</strong></td><td>募集效率低致溢出反應、過度共同收縮、以僵硬換穩定、動作計畫困難。</td><td>降載、增近端支持、簡化步驟與放慢節奏。</td><td>降載即緩解提示原負荷超越現有選擇性控制閾值。</td></tr>
+            </tbody>
+          </table></div>
+          ${xlinkHtml([
+            { tab: "mobility", sub: "stand", anchor: "m-stand-sts", label: "看坐到站與站到坐深度對照" },
+            { tab: "training", sub: "directions", trainDir: "d1", anchor: "t-dir-card", label: "前往方向 01：肌力處方設計" }
+          ])}
+        </div>
+      `;
+    } else if (cur === "trunk") {
+      body = `
+        <div class="card" id="u-trk-5cap">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>軀幹與骨盆五方向動作對照與五種控制能力</h3>
+            </div>
+            ${saveButtonHtml("u-trk-5cap", "軀幹與骨盆五方向動作與控制能力", "understand", "trunk")}
+          </div>
+          <p>2023 年 Cochrane 回顧（68 篇試驗、2,585 人）顯示，在等劑量對照下，軀幹訓練對軀幹功能、站姿平衡與步行具正向效果，但對日常生活活動（ADL）無明確額外效益，證據確定性為極低至低（<a href="https://pubmed.ncbi.nlm.nih.gov/36864008/" target="_blank" rel="noopener">Thijs et al., 2023</a>）。臨床上可依五個動作方向同時觀察軀幹與骨盆：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>動作方向</th><th>軀幹動作</th><th>骨盆動作</th><th>常見功能應用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>前後方向（矢狀面）</strong></td><td>屈曲、伸展</td><td>前傾、後傾</td><td>坐起、起身、彎腰取物</td></tr>
+              <tr><td><strong>左右方向（額狀面）</strong></td><td>側彎、側移（兩者策略不同）</td><td>側向傾斜、側向平移</td><td>側向承重、臀部移位</td></tr>
+              <tr><td><strong>旋轉方向（水平面）</strong></td><td>胸廓旋轉</td><td>骨盆旋轉</td><td>翻身、轉身、步行</td></tr>
+              <tr><td><strong>相對運動</strong></td><td>胸廓與骨盆分離或整體協同</td><td>配合上半身與下肢切換</td><td>多方向取物、步態協調</td></tr>
+              <tr><td><strong>抵抗外力</strong></td><td>抗屈伸、抗側彎、抗旋轉</td><td>負荷下之動態姿勢控制</td><td>搬運、移動中雙手操作</td></tr>
+            </tbody>
+          </table></div>
+          <h4>五種相互關聯的軀幹控制能力</h4>
+          <p style="font-size:14px;"><strong>① 姿勢維持</strong>（坐穩、站穩）｜<strong>② 主動活動</strong>（三平面屈伸側彎旋轉與骨盆活動）｜<strong>③ 分節協調</strong>（胸腰骨盆相對運動或協同切換）｜<strong>④ 力量傳遞</strong>（近遠端多關節協同）｜<strong>⑤ 動態調適</strong>（預期與反應性控制）。</p>
+        </div>
+
+        <div class="card" id="u-trk-myths">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>區分動作原理與特定臨床策略（六大迷思對照）</h3>
+            </div>
+            ${saveButtonHtml("u-trk-myths", "軀幹與骨盆六大臨床迷思對照", "understand", "trunk")}
+          </div>
+          <p>承重側軀幹延長、骨盆中立、對稱承重與上下分離在特定障礙（如嚴重向患側折疊塌陷）下是有價值的引導策略，但不應視為所有正常動作的唯一必要條件。以向右移動身體為例，依任務可採骨盆平移、整體傾斜、側彎撿物、骨盆側移配軀幹反向調整，或胸廓旋轉配側移。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>容易形成的臨床迷思</th><th>更貼近動作科學的理解</th></tr></thead>
+            <tbody>
+              <tr><td>核心就是腹部肌力</td><td>核心涉及主動活動、動態穩定、分節協調與力量傳遞。</td></tr>
+              <tr><td>穩定就是固定不動</td><td>穩定包含移動中的動態控制，不等於僵硬鎖死。</td></tr>
+              <tr><td>骨盆一定要維持中立</td><td>骨盆須依任務靈活前傾、後傾或側移，中立只是起點參考之一。</td></tr>
+              <tr><td>承重側一定要延長</td><td>延長是特定任務下的可行策略之一，非所有側移必要條件。</td></tr>
+              <tr><td>動作越對稱越好</td><td>須同時衡量安全、效率、環境限制與功能目標。</td></tr>
+              <tr><td>分離動作越多越好</td><td>關鍵是在「分節分離」與「整體協同」之間靈活切換。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card" id="u-trk-bio8">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>人體移動的八項核心生物力學原理（含 COM／COP／BOS 示意）</h3>
+            </div>
+            ${saveButtonHtml("u-trk-bio8", "八項核心生物力學原理與 COM/COP/BOS", "understand", "trunk")}
+          </div>
+          <div class="svg-figure">
+            <svg viewBox="0 0 540 165" width="100%" style="max-width:520px;height:auto;" aria-label="COM COP BOS 站姿概念示意圖">
+              <rect x="130" y="128" width="280" height="16" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+              <text x="270" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E4441">BOS 支撐面（雙足與地面接觸包圍範圍）</text>
+              <circle cx="245" cy="48" r="14" fill="#2B5D5A"/>
+              <text x="245" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">COM</text>
+              <line x1="245" y1="62" x2="245" y2="128" stroke="#2B5D5A" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="155" y="45" font-size="11.5" font-weight="700" fill="#2B5D5A">質心 COM（身體質量代表點）</text>
+              <circle cx="315" cy="128" r="8" fill="#A85B32"/>
+              <line x1="315" y1="120" x2="315" y2="82" stroke="#A85B32" stroke-width="2.5"/>
+              <polygon points="315,75 309,85 321,85" fill="#A85B32"/>
+              <text x="330" y="96" font-size="11.5" font-weight="700" fill="#A85B32">COP 壓力中心（合成反作用力位置）</text>
+              <text x="330" y="112" font-size="10.5" fill="#55615C">右腳加壓使 COP 右移，但 COM 未必同幅右移</text>
+            </svg>
+            <div class="svg-caption">簡化站姿力學示意：承重轉移（COP 移動）與重心轉移（COM 移動）不能直接畫上等號。</div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>原理</th><th>臨床關鍵意義</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. COM、COP 與 BOS</strong></td><td>區分身體質心位置（COM）與支撐面施力位置（COP）。</td></tr>
+              <tr><td><strong>2. 穩定極限（LOS）</strong></td><td>不移動支撐面下可主動控制的最大傾斜範圍，常受恐懼或病識感影響。</td></tr>
+              <tr><td><strong>3. 動量、速度與 XCoM</strong></td><td>動態穩定須同時考量質心位置與速度（Hof 外推質心與穩定裕度，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10842449/" target="_blank" rel="noopener">PMC10842449</a>）；並非所有移動都須移出支撐面。</td></tr>
+              <tr><td><strong>4. 地面反作用力（GRF）</strong></td><td>支撐面回饋的反作用力方向與大小如何影響各關節穩定與推進。</td></tr>
+              <tr><td><strong>5. 力矩與力臂</strong></td><td>力矩＝力量 × 垂直力臂；改變椅高或足位是重新分配髖、膝、踝負荷，不可單以全身重心線到膝距離推定股四頭肌全部負荷。</td></tr>
+              <tr><td><strong>6. 開放鏈與閉鎖鏈</strong></td><td>受支撐及任務條件影響的多關節協同（如站立承重時踝背屈受限會連動影響脛骨前移與重心位置）。</td></tr>
+              <tr><td><strong>7. 長度－張力關係</strong></td><td>起始關節與骨盆排列影響肌肉發力效率。</td></tr>
+              <tr><td><strong>8. 多節段協調與自由度</strong></td><td>人體具多重動作自由度，同一功能目標可用不同動作策略安全完成。</td></tr>
+            </tbody>
+          </table></div>
+          ${xlinkHtml([
+            { tab: "mobility", sub: "sit", anchor: "m-sit-scoot", label: "看坐姿臀部移位多系統分析" },
+            { tab: "training", sub: "directions", trainDir: "d3", anchor: "t-dir-card", label: "前往方向 03：軀幹與骨盆訓練" }
+          ])}
+        </div>
+      `;
+    } else if (cur === "balance") {
+      body = `
+        <div class="card" id="u-bal-4asp">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>「平衡感不好」的四個臨床觀察面向</h3>
+            </div>
+            ${saveButtonHtml("u-bal-4asp", "平衡感知、定向、穩定與信心四面向", "understand", "balance")}
+          </div>
+          <div class="grid-4">
+            <div class="widget-result"><strong>1. 平衡感知</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">我知道身體在哪裡嗎？位置、移動方向、頭動加速度與壓覺。</p></div>
+            <div class="widget-result"><strong>2. 姿勢定向</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">我知道該朝向哪裡嗎？身體與重力、支撐面、視覺與任務的關係。</p></div>
+            <div class="widget-result"><strong>3. 姿勢穩定</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">能不能維持或恢復平衡？肌力、協調、重心與支撐策略。</p></div>
+            <div class="widget-result"><strong>4. 平衡信心</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">相信自己不會跌倒嗎？跌倒恐懼與願意參與的程度（延伸關聯：心理適應與自我效能）。</p></div>
+          </div>
+        </div>
+
+        <div class="card" id="u-bal-horak">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>平衡控制的六大系統（Horak BESTest 架構）</h3>
+            </div>
+            ${saveButtonHtml("u-bal-horak", "Horak 六大平衡系統與訓練對應", "understand", "balance")}
+          </div>
+          <p>依據 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2676433/" target="_blank" rel="noopener">Horak 等人（2009）</a> 整理之六大平衡系統（概念整理，非正式評量表），協助治療師針對瓶頸設計介入，不再只想到練重心轉移：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>平衡系統</th><th>臨床典型表現</th><th>對應訓練切入方向</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 生物力學限制</strong></td><td>踝背屈攣縮、顯著無力、排列歪斜限制基礎穩定。</td><td>關節活動度準備、肌力與承重訓練、必要輔具或鞋具調整。</td></tr>
+              <tr><td><strong>2. 穩定極限與垂直感</strong></td><td>坐姿側傾不自覺、側推行為、伸手安全範圍極窄。</td><td>多方向重心轉移與回正、多感覺垂直參照與主動邊界探索。</td></tr>
+              <tr><td><strong>3. 預期性姿勢調整（APA）</strong></td><td>舉手、抬腳或起身前未預先穩定，一動就歪倒。</td><td>抬手、抬腳點踏板、接物與搬運等自主動作前穩定練習（非一律先縮腹）。</td></tr>
+              <tr><td><strong>4. 反應性姿勢控制</strong></td><td>被輕碰或滑動時反應太慢、跨步不足或僵直倒下。</td><td>專業保護下練習踝、髖、跨步與保護性抓握策略（不可作通用居家推擠）。</td></tr>
+              <tr><td><strong>5. 感覺定向</strong></td><td>暗處、軟墊或視覺繁忙環境立即劇烈搖晃。</td><td>依安全條件漸進調整視覺背景、頭動與地面材質促進感覺重新加權。</td></tr>
+              <tr><td><strong>6. 步態穩定</strong></td><td>直走尚可，但轉頭、變速、跨障或雙重任務就大亂。</td><td>步態適應訓練（轉向、變速、跨障）與雙重任務整合。</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:13.5px;color:var(--ink-muted);"><strong>工具區分：</strong>完整 BESTest（36 題）涵蓋全部 6 系統；Mini-BESTest（14 題）聚焦第 3–6 項動態平衡面向，不直接涵蓋生物力學限制與穩定極限／垂直感。</p>
+        </div>
+
+        <div class="card" id="u-bal-dyn5">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("desg", "臨床設計")}</div>
+              <h3>四種平衡觀察角度與五類動態任務</h3>
+            </div>
+            ${saveButtonHtml("u-bal-dyn5", "四種平衡觀察角度與五類動態任務", "understand", "balance")}
+          </div>
+          <p>「靜態維持、主動動態、反應性控制、功能性平衡」為四種觀察角度。動態平衡涵蓋五大任務：<strong>① 固定支撐面內移動</strong>（重心轉移、彎腰取物）、<strong>② 肢體移動下控制</strong>（抬手抬腳穿襪搬物）、<strong>③ 改變支撐面控制</strong>（臀部移位、起身、跨步轉位）、<strong>④ 速度與方向變化</strong>（轉身、快慢與急停）、<strong>⑤ 複合與環境適應</strong>（轉頭交談與避障）。</p>
+          ${xlinkHtml([
+            { tab: "understand", sub: "sensory", anchor: "u-sen-vest", label: "看四大感覺比較、頭暈與側推症" },
+            { tab: "training", sub: "directions", trainDir: "d4", anchor: "t-dir-card", label: "前往方向 04：姿勢與平衡訓練" }
+          ])}
+        </div>
+      `;
+    } else if (cur === "sensory") {
+      body = `
+        <div class="card" id="u-sen-vest">
+          <div class="callout callout-alert" style="margin-top:0;">
+            <strong>最高優先急症警訊（後循環中風警示）：</strong>即使沒有明顯肢體無力或其他典型中風徵象，突發且異常的持續頭暈或嚴重失衡仍可能涉及後循環中風。若出現突發嚴重頭暈、急性無法獨坐站、複視、新發眼震、構音／吞嚥困難或意識改變，<strong>立即停止訓練並啟動緊急醫療評估</strong>，絕不看到頭暈就直接安排轉頭或閉眼訓練。HINTS 檢查具嚴格適用情境與專業訓練要求，不可簡化為治療室自行排除中風的方法（<a href="https://pubmed.ncbi.nlm.nih.gov/37166022/" target="_blank" rel="noopener">GRACE-3, 2023</a>）。
+          </div>
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>四大感覺輸入比較、前庭器官分工與感覺重新加權</h3>
+            </div>
+            ${saveButtonHtml("u-sen-vest", "四大感覺系統比較與前庭分工", "understand", "sensory")}
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>感覺來源</th><th>提供的主要資訊</th><th>容易不可靠或受干擾的情境</th></tr></thead>
+            <tbody>
+              <tr><td><strong>視覺</strong></td><td>環境方向、物體距離、自身與環境的相對移動。</td><td>暗處、光線不足、人潮或條紋花紋視覺背景。</td></tr>
+              <tr><td><strong>前庭覺</strong></td><td><strong>半規管</strong>感知頭部旋轉；<strong>橢圓囊與球囊</strong>感知線性加速度與重力傾斜；<strong>VOR</strong> 維持頭動時視線穩定；前庭脊髓路徑參與姿勢調節。</td><td>快速轉頭、躺臥翻身改變頭位、周邊或中樞前庭受損。</td></tr>
+              <tr><td><strong>本體覺</strong></td><td>關節角度位置、肢體移動速度與肌肉張力變化。</td><td>中風感覺缺損、周邊神經病變、關節退化或疼痛。</td></tr>
+              <tr><td><strong>足底／體表壓覺</strong></td><td>接觸面軟硬、壓力分布與重心靠近支撐邊界的警訊。</td><td>軟墊、厚地毯、不平地面、足底麻木或過軟鞋底。</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:14px;"><strong>感覺重新加權與閉眼界線：</strong>大腦依環境可靠性動態調整各感覺權重。單靠「閉眼立即不穩」無法斷定為過度依賴視覺或確診單一感覺受損，亦可能涉及本體覺、前庭、中樞整合、恐懼或動作策略。</p>
+        </div>
+
+        <div class="card" id="u-sen-dizzy">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("hypo", "臨床假設")}</div>
+              <h3>頭暈的 Timing and Triggers 推理、姿勢性低血壓標準與前庭復健</h3>
+            </div>
+            ${saveButtonHtml("u-sen-dizzy", "頭暈八大鑑別與姿勢性低血壓標準", "understand", "sensory")}
+          </div>
+          <p><strong>問診七要素：</strong>發作時間（是否新發）、持續時間、頻率、誘發條件、加重條件（區分「因頭動才開始暈」vs.「原本就持續暈，頭動更不適」）、伴隨症狀與中風位置／用藥背景。</p>
+          <div class="callout"><strong>典型姿勢性低血壓標準：</strong>仰臥休息至少 5 分鐘，安全起立（或傾斜床）後 <strong>3 分鐘內</strong>（常測第 1 與第 3 分鐘）出現持續<strong>收縮壓下降 ≥ 20 mmHg 或舒張壓下降 ≥ 10 mmHg</strong>（部分延遲型不會被 3 分鐘完整捕捉，須以實測血壓與症狀為準）。</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>常見主訴或誘發條件</th><th>值得探索的方向（待驗證假設，非確診）</th></tr></thead>
+            <tbody>
+              <tr><td>翻身、躺下或特定頭位才誘發短暫天旋地轉（數秒至數十秒）</td><td>BPPV 等周邊前庭問題（須由具資格專業人員評估與耳石復位）。</td></tr>
+              <tr><td>原本持續頭暈轉頭加劇，或轉頭視線晃動模糊</td><td>急性前庭症候群（優先排除中樞）或 VOR 功能低下。</td></tr>
+              <tr><td>賣場、人潮或複雜視覺環境不適</td><td>視覺動作敏感、感覺重新加權困難。</td></tr>
+              <tr><td>坐起或站起後眼前發黑、快昏倒</td><td>姿勢性低血壓或其他心血管循環因素。</td></tr>
+              <tr><td>不天旋地轉但覺地面像踩棉花</td><td>本體覺減損、周邊神經病變、雙側前庭低下或姿勢控制障礙。</td></tr>
+              <tr><td>身體傾斜卻無自覺或抗拒回正</td><td>側推行為（Lateropulsion）與垂直感障礙。</td></tr>
+              <tr><td>動作不穩、軀幹晃動、跨步不準</td><td>小腦／腦幹路徑之共濟失調與中樞協調障礙。</td></tr>
+              <tr><td>隨活動量、進食、疲勞或換藥波動</td><td>藥物副作用、低血糖、脫水或代謝醫療因素。</td></tr>
+            </tbody>
+          </table></div>
+          <h4>前庭復健七大方法與實證界線</h4>
+          <p style="font-size:14px;">區分<strong>適應（VOR 視線穩定）</strong>、<strong>替代（他種感覺代償，非恢復前庭功能）</strong>、<strong>習慣化（先排除急症與單純 BPPV）</strong>、<strong>感覺重新加權</strong>、<strong>姿勢平衡</strong>、<strong>功能整合</strong>與<strong>耳石復位（非通用頭暈訓練）</strong>。實證支持納入中風平衡復健（<a href="https://pubmed.ncbi.nlm.nih.gov/37626339/" target="_blank" rel="noopener">Meng 2023</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12229107/" target="_blank" rel="noopener">JAHA 2025</a>，11 篇 509 人／統合 10 篇 413 人 SMD 0.64），但介入常混合多種平衡訓練且最佳劑量未確立；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8920012/" target="_blank" rel="noopener">APTA 2022 指引</a>專指周邊前庭低下，未必直接適用中樞前庭障礙。</p>
+        </div>
+
+        <div class="card" id="u-sen-latero">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("cons", "專家共識")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>側推症（Lateropulsion）、空間忽略五類鑑別與共濟失調</h3>
+            </div>
+            ${saveButtonHtml("u-sen-latero", "側推症、空間忽略與共濟失調", "understand", "sensory")}
+          </div>
+          <h4>1. 側推行為／斜傾症（Lateropulsion）</h4>
+          <ul>
+            <li><strong>核心臨床特徵（2023 國際 Delphi 共識）</strong>：主動將身體推向較受影響側，及／或抗拒向較不受影響側進行重心轉移（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10492423/" target="_blank" rel="noopener">Nolan et al., 2023</a>）。</li>
+            <li><strong>區分三種垂直感（SVV／SPV／SHV）</strong>：Karnath（2000）觀察到 5 位嚴重側推患者在身體向非偏癱側傾斜約 18° 時感覺直立且 SVV 未受損（<a href="https://pubmed.ncbi.nlm.nih.gov/11087771/" target="_blank" rel="noopener">PubMed</a>）；2022 系統性回顧指出各研究在 SVV／SPV 偏移方向與幅度上結果不一致（<a href="https://pubmed.ncbi.nlm.nih.gov/35102816/" target="_blank" rel="noopener">PMID 35102816</a>），不將單一固定方向偏移視為所有患者唯一機制。</li>
+            <li><strong>介入原則</strong>：避免強迫被動矯正，但提供適當徒手引導與安全支持；鏡子與視覺垂直參照非人人有效，須結合觸覺、本體覺、患側承托邊界與語言提示；調整健側推擠策略（引導健手執行有目的任務），但不任意撤除必要安全支撐。</li>
+          </ul>
+          <h4>2. 空間忽略五類感知鑑別（延伸關聯：中風認知復健）</h4>
+          <p style="font-size:14px;">碰撞同一側門框須交叉鑑別<strong>空間忽略（依實際忽略側別調整，不固定假設左側）</strong>、<strong>偏盲</strong>、<strong>本體覺障礙</strong>、<strong>身體圖式障礙</strong>與<strong>垂直感障礙</strong>。實證上 <a href="https://pubmed.ncbi.nlm.nih.gov/31030733/" target="_blank" rel="noopener">Liu (2019)</a> 的活動導向視覺掃描正向視覺結果主要見於偏盲，視動／平順追蹤涉及空間忽略；<a href="https://pubmed.ncbi.nlm.nih.gov/34196963/" target="_blank" rel="noopener">Longley (2021 Cochrane, 65 研究 1,951 人)</a> 提醒對持久 ADL 改善仍缺確定結論。</p>
+          <h4>3. 共濟失調（Ataxia）</h4>
+          <p style="font-size:14px;">區分小腦性（張閉眼皆不穩）與感覺性（閉眼急劇惡化），涵蓋辨距不良、動作分解、意向性震顫、快速交替困難、軀幹與步態共濟失調；介入從目標導向、協調時序與誤差修正、速度幅度、外部參照與個別測試輔具切入。</p>
+        </div>
+      `;
+    } else if (cur === "control") {
+      body = `
+        <div class="card" id="u-ctrl-spas">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>動作控制、無力與痙攣的關係</h3>
+            </div>
+            ${saveButtonHtml("u-ctrl-spas", "中風後無力、動作控制與痙攣實證", "understand", "control")}
+          </div>
+          <ul>
+            <li><strong>無力與神經募集障礙為主因</strong>：皮質脊髓徑受損導致運動單位募集減少、放電頻率下降、活化延遲與異常共同收縮，並疊加廢用性萎縮（<a href="https://pubmed.ncbi.nlm.nih.gov/15543447/" target="_blank" rel="noopener">Patten et al., 2004</a>）。</li>
+            <li><strong>肌力訓練與痙攣實證</strong>：系統性回顧指出，現有研究未顯示適當的肌力訓練會普遍加重中風後痙攣（<a href="https://pubmed.ncbi.nlm.nih.gov/17132118/" target="_blank" rel="noopener">Ada et al., 2006</a>）。訓練中若出現張力短暫上升，優先檢視負荷是否超越控制閾值、姿勢支撐不足或憋氣代償。</li>
+            <li><strong>八大動作控制觀察重點</strong>：選擇性關節分離、多關節協調、力量調節（區分主觀輕重與儀器客觀回饋）、方向與幅度控制、動作時序、動作切換、動作流暢性與感覺動作整合。</li>
+          </ul>
+          ${xlinkHtml([{ tab: "training", sub: "directions", trainDir: "d2", anchor: "t-dir-card", label: "前往方向 02：動作控制與協調訓練" }])}
+        </div>
+      `;
+    } else if (cur === "cardio") {
+      body = `
+        <div class="card" id="u-cardio-base">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "臨床設計")}</div>
+              <h3>心肺適能、久坐管理與活動耐受</h3>
+            </div>
+            ${saveButtonHtml("u-cardio-base", "中風後心肺適能與活動耐受三目標", "understand", "cardio")}
+          </div>
+          <p>中風後常出現失能去適應與高久坐比例，使日常步行耗能大幅上升。心肺與身體活動可同步關注三個目標：</p>
+          <div class="grid-3">
+            <div class="widget-result"><strong>目標 1｜增加日常身體活動</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">減少長時間久坐或臥床，增加生活主動移動量。</p></div>
+            <div class="widget-result"><strong>目標 2｜改善心肺適能</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">依醫療篩檢執行結構化有氧訓練，提升活動耐受與次級預防。</p></div>
+            <div class="widget-result"><strong>目標 3｜建立長期運動習慣</strong><p style="font-size:13.5px;margin:4px 0 0;color:var(--ink-muted);">結合生活作息與家庭支持，讓運動在出院後仍能持續。</p></div>
+          </div>
+          <div class="callout" style="margin-top:14px;"><strong>評量提醒：</strong>6MWT（六分鐘步行測試）反映的是功能性步行耐力，同時受心肺、平衡、步態效率、肌力與輔具影響，不可直接視為純粹的心肺適能測試。</div>
+          ${xlinkHtml([{ tab: "training", sub: "aerobic", anchor: "t-aer-fitt", label: "前往完整 FITT-VP 有氧處方與 HRR 計算機" }])}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>理解動作｜身體為什麼這樣動？</h2>
+        <p>從肌力與發力速度、軀幹生物力學、Horak 六大平衡系統到前庭頭暈與空間定向，建立多系統臨床推理視角。</p>
+      </div>
+      <div class="subtab-bar">
+        ${tabs.map(t => `<button class="subtab-btn ${cur === t.id ? "active" : ""}" type="button" data-sub-tab="understand" data-sub-val="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${body}
+    `;
+  }
+
+  function renderMobility() {
+    const cur = state.sub.mobility;
+    const tabs = [
+      { id: "bed", label: "床上活動" },
+      { id: "sit", label: "坐姿活動" },
+      { id: "stand", label: "起身、站立與轉位" },
+      { id: "walk", label: "步行與代償步態" },
+      { id: "other", label: "輪椅與地板移動" }
+    ];
+    let body = "";
+
+    if (cur === "bed") {
+      body = `
+        <div class="card" id="m-bed-all">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("hypo", "臨床假設")}${tierBadge("desg", "臨床訓練")}</div>
+              <h3>床上活動七項任務（翻身、橋式、床上移位與躺坐轉換）</h3>
+            </div>
+            ${saveButtonHtml("m-bed-all", "床上七項活動分析與訓練", "mobility", "bed")}
+          </div>
+          <p>會做橋式不代表會在床上移位；躺到坐與坐到躺亦非單純反向動作。每項動作皆有多種合理策略，生活成果聚焦於降低照顧者負荷、夜間自主翻身與預防壓傷。</p>
+          <details class="acc-item" id="acc-bed-1"${accOpenAttr("acc-bed-1")}>
+            <summary>1. 左右翻身（Rolling）</summary>
+            <div class="acc-body">
+              <p><strong>多元策略與能力需求：</strong>可採上半身帶動（頭、肩帶、胸廓、上肢）、下半身帶動（下肢、髖與骨盆）、上下身協同、利用床欄輔具，或部分主動配合照顧者。整塊翻身（en bloc）亦可能是合理功能策略。</p>
+              <p><strong>困難假設與觀察調整：</strong>旋轉協調不足、患肢伸直限制力臂、肩痛或壓迫（避免拉扯患側上肢或強迫肩胛進特定位置）、BPPV 頭位眩暈、空間忽略、床軟／棉被摩擦大。</p>
+              <div class="train-box"><strong>具體練習與生活應用：</strong>調整床墊硬度與減摩擦、先協助擺好患膝屈曲與患肩前突位置，練習往床邊目標物伸手翻身，並銜接夜間自行調整睡姿與配合換尿布側臥。</div>
+            </div>
+          </details>
+          <details class="acc-item" id="acc-bed-2"${accOpenAttr("acc-bed-2")}>
+            <summary>2. 橋式（Bridging）</summary>
+            <div class="acc-body">
+              <p><strong>動作與能力：</strong>抬高骨盆、控制高度、維持與平順下降（服務於肌力、骨盆控制、穿褲與換尿布）。</p>
+              <p><strong>觀察調整與訓練：</strong>調整足跟距離、止滑墊、膝部輕引導或減幅抬臀；可由雙腳小幅抬臀進階至單側偏重或維持秒數配合照顧者拉褲／清潔。</p>
+            </div>
+          </details>
+          <details class="acc-item" id="acc-bed-3"${accOpenAttr("acc-bed-3")}>
+            <summary>3. 床上向床頭／床尾移位 ＆ 4. 床上左右移位（Bed Scooting）</summary>
+            <div class="acc-body">
+              <p><strong>向床頭／床尾：</strong>需足部蹬床、骨盆卸重、分段推進與軀幹跟進（若考慮微降床頭利用重力，須先考量醫療禁忌如顱內壓、胃食道逆流、呼吸與管路安全）；向床尾重骨盆分段調整與摩擦力控制。</p>
+              <p><strong>左右移位：</strong>骨盆與胸廓交替卸重側移（如移近床緣準備坐起）。可採減摩擦滑布、分段提示（先移臀再移肩）與床緣視覺參照。</p>
+            </div>
+          </details>
+          <details class="acc-item" id="acc-bed-4"${accOpenAttr("acc-bed-4")}>
+            <summary>5. 配合換尿布、穿褲與自行調整睡姿</summary>
+            <div class="acc-body">
+              <p>整合翻身、抬臀、維持側臥耐力與肢體舒適擺位；評估管路牽扯、空間忽略遺忘患肢與夜間照明環境。</p>
+            </div>
+          </details>
+          <details class="acc-item" id="acc-bed-5"${accOpenAttr("acc-bed-5")}>
+            <summary>6. 躺到坐（Supine-to-Sit）＆ 7. 坐到躺（Sit-to-Supine）</summary>
+            <div class="acc-body">
+              <p><strong>躺到坐：</strong>側臥起身是常用策略之一，須依適合側別、上肢支撐、床頭升降／床欄、肩痛、頭暈、側推與居家習慣選擇；坐起後以實際血壓與症狀評估循環耐受。</p>
+              <p><strong>坐到躺：</strong>獨立分析定位床面距離、控制軀幹下降、雙腳安全移上床與最終擺位，留意後摔恐懼與躺下瞬間眩暈。</p>
+            </div>
+          </details>
+          ${xlinkHtml([{ tab: "training", sub: "grading", gradeTask: "bed", anchor: "t-grad-12", label: "開啟床上活動分級工具" }])}
+        </div>
+      `;
+    } else if (cur === "sit") {
+      body = `
+        <div class="card" id="m-sit-sd">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("desg", "臨床訓練")}</div>
+              <h3>靜態坐姿與動態坐姿（各自獨立分析與訓練）</h3>
+            </div>
+            ${saveButtonHtml("m-sit-sd", "靜態與動態坐姿獨立分析與訓練", "mobility", "sit")}
+          </div>
+          <div class="grid-2">
+            <div class="widget-result">
+              <strong>靜態坐姿（維持、支撐、持續）</strong>
+              <ul style="font-size:13.5px;margin:8px 0 0;padding-left:18px;">
+                <li><strong>核心能力</strong>：座面與足部支撐運用、軀幹與骨盆穩定、姿勢定向、耐受疲勞與自行微調（不強求骨盆始終中立或完全對稱）。</li>
+                <li><strong>常見困難假設</strong>：核心耐力不足漸進塌陷、側推行為、座面過軟過深、足部懸空或視覺依賴。</li>
+                <li><strong>具體練習與調整</strong>：確保雙足踏實踩地 → 逐步減少雙手撐床時間 → 改變座面軟硬度 → 練習在維持坐姿下看書或交談。</li>
+              </ul>
+            </div>
+            <div class="widget-result">
+              <strong>動態坐姿（移動、操作、回正）</strong>
+              <ul style="font-size:13.5px;margin:8px 0 0;padding-left:18px;">
+                <li><strong>核心能力</strong>：多方向重心轉移、軀幹屈伸與旋轉、肢體移動與負重、移動後自主回正與保護下反應性控制。</li>
+                <li><strong>常見困難假設</strong>：不敢跨過中線承重、移得過去卻拉不回來、雙手離開支撐即失衡、視空間或恐懼限制。</li>
+                <li><strong>具體練習與調整</strong>：超過臂長的多方向取物（前後左右斜向）、坐姿抬腳穿襪、端物轉身放桌面；調整目標距離、高度與物品重量。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="m-sit-scoot">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("hypo", "臨床假設")}${tierBadge("desg", "臨床設計")}</div>
+              <h3>多系統分析範例：坐姿臀部移位（Seated Scooting）</h3>
+            </div>
+            ${saveButtonHtml("m-sit-scoot", "坐姿臀部移位多系統分析", "mobility", "sit")}
+          </div>
+          <p><strong>情境與替代策略：</strong>從輪椅或深椅移向座椅前緣準備起身，可採交替臀部卸重、雙側部分離座、足部推進、上肢支持或適當外部協助。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>觀察面向</th><th>本動作關鍵分析重點</th></tr></thead>
+            <tbody>
+              <tr><td>生物力學／肌力／動作控制</td><td>改變承重分布降低摩擦；軀幹、髖與下肢協同（負荷依支撐而異）；協調卸重、移動與重新承重時序。</td></tr>
+              <tr><td>軀幹骨盆／平衡／感覺空間</td><td>骨盆與胸廓相對運動、側移或旋轉；移位中穩定與回正；察覺臀位、足接觸與椅緣距離。</td></tr>
+              <tr><td>認知心理／耐受／任務環境</td><td>理解方向與步驟、對滑落之顧慮；反覆移位疲勞疼痛；座高、座面摩擦、扶手、腳踏板與輪椅煞車。</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:14px;"><strong>觀察與調整線索：</strong>足部推不動調座高足位；摩擦大比較不同座面；位置覺不清給椅緣觸覺／視覺參照；怕滑落給安全支撐與明確目標（改善屬支持線索，非單一病因確診）。</p>
+        </div>
+      `;
+    } else if (cur === "stand") {
+      body = `
+        <div class="card" id="m-stand-sts">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("hypo", "臨床假設")}</div>
+              <h3>坐到站（STS）與站到坐（Stand-to-Sit）七面向深度對照</h3>
+            </div>
+            ${saveButtonHtml("m-stand-sts", "坐到站與站到坐七面向對照與跌坐假設", "mobility", "stand")}
+          </div>
+          <p>實證顯示亞急性中風起坐於初始前傾與伸展末期耗時較長、患側膝最大力矩較低且達峰延遲（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5879445/" target="_blank" rel="noopener">Mao 2018</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/35597449/" target="_blank" rel="noopener">Onursal Kılınç 2023</a>），而站到坐具不同軀幹力學要求（<a href="https://pubmed.ncbi.nlm.nih.gov/37837316/" target="_blank" rel="noopener">Franco 2024</a>）：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>分析面向</th><th>坐到站（Sit-to-Stand）</th><th>站到坐（Stand-to-Sit）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>動作需求</strong></td><td>重心前移轉換、臀部離座、向上推進、站穩減速。</td><td>定位座椅、準備下降、啟動與持續控制下降、接觸坐穩。</td></tr>
+              <tr><td><strong>肌力與出力</strong></td><td>髖、膝、踝多關節協同推進與適當發力速度。</td><td>下肢伸肌離心減速控制與力量調節。</td></tr>
+              <tr><td><strong>軀幹與骨盆</strong></td><td>軀幹前傾帶動動量、伸展回正與分節協調。</td><td>軀幹適當前傾平衡重心、骨盆向後下方軌跡與動態穩定。</td></tr>
+              <tr><td><strong>平衡控制</strong></td><td>預期性姿勢調整、進入窄支撐面後的穩定控制。</td><td>背對座椅下之持續動態平衡與重心對準。</td></tr>
+              <tr><td><strong>感覺與空間</strong></td><td>足底接觸、承重分布感知。</td><td>無直接視覺下之身體與座椅距離／位置覺。</td></tr>
+              <tr><td><strong>環境條件</strong></td><td>椅高、椅面軟硬、扶手、雙足擺位。</td><td>椅面距離、方向角度、扶手可及性與座面軟硬。</td></tr>
+              <tr><td><strong>訓練切入</strong></td><td>調椅高與足位、推進出力、不同速度與真實座椅遷移。</td><td>分段減速控制、近椅懸停練習、視覺確認與座椅定位。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout callout-warn">
+            <strong>「坐下來會直接跌坐」專屬多重假設與觀察：</strong>不可單歸因於股四頭肌離心無力！須同時檢查：① 下肢離心出力不足、② 軀幹前傾與骨盆後移協調不佳（重心落後突然後倒）、③ 踝背屈受限、④ 感覺與座椅位置覺不清、⑤ 對向後墜落的恐懼而急著坐下、⑥ 椅面過低或無合適扶手。可在安全保護下先調高椅面、讓個案先回頭看椅緣、或輕微引導軀幹前傾，觀察哪項條件帶來最多改善。
+          </div>
+        </div>
+
+        <div class="card" id="m-stand-trans">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}${tierBadge("desg", "臨床訓練")}</div>
+              <h3>靜態站姿、動態站姿與五類功能性轉位</h3>
+            </div>
+            ${saveButtonHtml("m-stand-trans", "靜動態站姿獨立分析與五類轉位", "mobility", "stand")}
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="widget-result">
+              <strong>靜態站姿（承重、穩定、持續）</strong>
+              <ul style="font-size:13.5px;margin:8px 0 0;padding-left:18px;">
+                <li><strong>核心能力</strong>：下肢承重耐受、膝踝與骨盆控制、感覺與姿勢定向、站姿疲勞耐受。</li>
+                <li><strong>常見困難</strong>：患側承重逃避、膝軟腳或膝過伸鎖死、足內翻不穩、姿勢性低血壓。</li>
+                <li><strong>練習與調整</strong>：雙足寬站配鏡子或體重計承重回饋 → 漸縮支撐面 → 變化軟硬地與撤除手扶。</li>
+              </ul>
+            </div>
+            <div class="widget-result">
+              <strong>動態站姿（轉移、跨步、操作）</strong>
+              <ul style="font-size:13.5px;margin:8px 0 0;padding-left:18px;">
+                <li><strong>核心能力</strong>：擴大穩定極限、預期性姿勢調整、多方向跨步、保護下反應性控制與雙重任務。</li>
+                <li><strong>常見困難</strong>：一抬手或抬腳就歪倒、跨步不敢承重患腳、轉身拿物晃動。</li>
+                <li><strong>練習與調整</strong>：重心左右轉移配健腳點踏板、站姿轉身拿取不同高度物品、跨步回正與站姿盥洗備餐整合。</li>
+              </ul>
+            </div>
+          </div>
+          <h4>五類功能性轉位（切入方向依能力、居家動線與照顧者安全決定）</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>轉位方式</th><th>適用條件、安全重點與生活成果</th></tr></thead>
+            <tbody>
+              <tr><td><strong>站立步移轉位</strong></td><td>能安全站立並短距離跨步轉向，最貼近日常如廁、床椅與上下車轉換。</td></tr>
+              <tr><td><strong>站立樞軸（Stand-Pivot）</strong></td><td>能承重站起但跨步困難；留意足部防滑、煞車固定與避免膝關節強行扭轉。</td></tr>
+              <tr><td><strong>低樞軸／半蹲轉位</strong></td><td>無法完全伸直站立、但具部分下肢承重與軀幹控制者。</td></tr>
+              <tr><td><strong>坐姿滑板轉位</strong></td><td>下肢承重嚴重受限、具坐姿穩定與上肢輔助；注意滑板固定、高度落差與皮膚剪力。</td></tr>
+              <tr><td><strong>兩人協助／移位機</strong></td><td>重度失能、嚴重失衡或照顧者負荷過高，以零跌倒與保護照顧者腰背為首要。</td></tr>
+            </tbody>
+          </table></div>
+          ${xlinkHtml([
+            { tab: "training", sub: "grading", gradeTask: "sts", anchor: "t-grad-12", label: "開啟坐到站分級工具" },
+            { tab: "training", sub: "grading", gradeTask: "stand", anchor: "t-grad-12", label: "開啟站姿跨步分級工具" }
+          ])}
+        </div>
+      `;
+    } else if (cur === "walk") {
+      body = `
+        <div class="card" id="m-walk-norm">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>正常步態：Rancho Los Amigos 八時期與三大功能任務</h3>
+            </div>
+            ${saveButtonHtml("m-walk-norm", "正常步態八時期三任務", "mobility", "walk")}
+          </div>
+          <p>步態週期分為八個時期（IC → LR → MSt → TSt → PSw → ISw → MSw → TSw），整合為<strong>三大功能任務</strong>：① <strong>承接體重（Weight Acceptance）</strong>、② <strong>單腳支撐（Single Limb Support）</strong>、③ <strong>擺盪肢前移（Swing Limb Advancement）</strong>。步行中骨盆仍有正常微幅動態變化；小腿三頭肌在支撐期肌肉－肌腱長度與功率隨時期變化；擺盪期膝屈約 60° 為健康成人參考值，非所有患者固定目標。</p>
+        </div>
+
+        <div class="card" id="m-walk-comp">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("hypo", "臨床假設")}${tierBadge("desg", "臨床訓練")}</div>
+              <h3>七類中風代償步態：原因拆解 ＆ 臨床具體訓練切入點</h3>
+            </div>
+            ${saveButtonHtml("m-walk-comp", "七類代償步態原因與具體訓練方式", "mobility", "walk")}
+          </div>
+          <p>偏癱步態是無力、痙攣與動作模組簡化在地面反作用力下的結果（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6088193/" target="_blank" rel="noopener">Li et al., 2018</a>）。點開各項代償步態查看可能機制與訓練切入點：</p>
+
+          <details class="acc-item" id="acc-walk-1"${accOpenAttr("acc-walk-1")}>
+            <summary>1. 僵硬膝步態（擺盪期膝屈曲不足）</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>股直肌過度活化、支撐末期踝推進力不足、髖膝協調與時序異常、步速過慢缺乏擺盪慣性（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12187528/" target="_blank" rel="noopener">Krajewski et al., 2025</a>）。常伴隨提髖、劃圈或健腳踮腳以爭取淨空。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>推進帶動屈膝</strong>：雙手輕扶練習「患腳在後、足跟離地推蹬順勢帶動膝蓋向前放鬆彎曲」的跨步分解練習。</li>
+                  <li><strong>跨障與目標抬膝</strong>：擺放低矮軟棒或目標墊，用外在目標引導患膝在擺盪初期自然屈曲跨過。</li>
+                  <li><strong>安全下微調步速或節拍引導</strong>：觀察慣性增加是否帶出更多膝屈曲；合併明顯股直肌痙攣時可跨專業討論醫療張力處置配合主動訓練。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-2"${accOpenAttr("acc-walk-2")}>
+            <summary>2. 劃圈步態（下肢繞行）vs. 提髖（骨盆抬高）</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>兩者常並存但力學不同；可能源於擺盪膝屈不足、垂足、髖屈起動困難或支撐側骨盆下墜（研究顯示改善膝屈後，劃圈未必自動消失）。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>窄通道／視覺軌道行走</strong>：在地上貼兩條平行線或利用走廊邊緣，提供明確的「腳往正前方走、不繞出外線」視覺回饋。</li>
+                  <li><strong>分節補強淨空環節</strong>：扶穩練習「健腳單腳撐穩＋患側抬膝點踏板」；合併垂足時同步評估個別化 AFO 或擺盪期 FES。</li>
+                  <li><strong>側走與斜向跨步</strong>：打破單一繞行習慣，重建髖外展與髖屈分離控制。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-3"${accOpenAttr("acc-walk-3")}>
+            <summary>3. 支撐期膝過伸 vs. 持續屈膝 vs. 突發軟腳</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>膝過伸涉股四頭肌無力鎖死、踝蹠屈張力／跟腱攣縮將脛骨往後推、GRF 偏移或本體覺缺損；持續屈膝涉攣縮或小腿弱；突發軟腳涉微屈角度控制失敗、疼痛抑制或疲勞。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>膝過伸切入</strong>：先確認被動踝背屈是否受限（必要時延展小腿或請裝具專業人員調整 AFO 排列與鞋跟高度）；在鏡子或觸覺回饋下，練習患腳承重時維持<strong>微屈控制（例如小角度微屈，實際角度依個案個別調整）</strong>的重心前後移，再進階至患腳支撐、健腳點踏板。</li>
+                  <li><strong>軟腳／持續屈膝切入</strong>：靠牆微蹲或雙手扶高桌練等長撐住與可控微蹲伸直，結合低階登階與調高椅面起坐。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-4"${accOpenAttr("acc-walk-4")}>
+            <summary>4. 垂足（踝背屈不足）vs. 足內翻 vs. 足部拍地</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>脛前肌無力或疲勞、腓腸肌／比目魚肌／脛後肌張力過高、跟腱緊縮或下肢伸直協同在邁步時被誘發。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>足跟著地離心控制</strong>：坐姿或扶站練習「腳跟先著地、平順放平足底」避免拍地。</li>
+                  <li><strong>擺盪勾腳提示與 AFO／FES 評估</strong>：跨過低標記線搭配外在提示；垂足影響安全時，依 <a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 2021 指引</a> 評估個別化 AFO 或 FES（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/" target="_blank" rel="noopener">PMC9980585</a>）。</li>
+                  <li><strong>跟腱延展與承重準備</strong>：主動跨步前先在站姿前弓後箭步溫和延展小腿後側。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-5"${accOpenAttr("acc-walk-5")}>
+            <summary>5. 骨盆下墜（Trendelenburg）vs. 代償性軀幹側傾</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>支撐側臀中／小肌無力或啟動太慢、軀幹側向控制不足、髖痛閃避或側推症。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>患腳單側承重踏板練習</strong>：健腳輕踩前方或側方低踏板，重點在支撐的患側骨盆與軀幹穩住不塌陷。</li>
+                  <li><strong>扶牆側跨步與彈力帶側走</strong>：在安全支撐下練習左右橫向跨步，強化額狀面髖外展控制。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-6"${accOpenAttr("acc-walk-6")}>
+            <summary>6. 非患側踮腳（Vaulting）與患側推進不足</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>健腳於支撐期踮腳墊高骨盆助患腳擺盪；患側支撐末期推蹬不足限制往前動量。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>強化患側末期推蹬</strong>：健腳在前、患腳在後的分腿站姿，重心前移時患腳主動踮起足跟往前推蹬。</li>
+                  <li><strong>同步解決患腳淨空</strong>：須同時處理患側髖膝屈曲或垂足問題，單叫健腳不要踮反而易絆倒。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc-item" id="acc-walk-7"${accOpenAttr("acc-walk-7")}>
+            <summary>7. 步長不對稱、步寬過寬與雙支撐時間過長</summary>
+            <div class="acc-body">
+              <p><strong>可能機制：</strong>步長受前擺腿與後支撐腿共同影響——<strong>患側推進不足或患腳撐不久，常導致非患側跨步變短</strong>；步寬與雙支撐長常反映平衡不足或恐懼。</p>
+              <div class="train-box">
+                <strong>臨床可以怎麼練：</strong>
+                <ul>
+                  <li><strong>先釐清代償原因與步行目標</strong>：若健腳步長短，優先練「患腳單腳穩定承重時間」與「患側後腳推進」，再視個案安全與目標決定是否使用地面視覺標記或節拍調整步長。</li>
+                  <li><strong>漸進縮窄支撐與轉向練習</strong>：安全防護下練習窄廊行走、S 形繞錐與起步急停。</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" id="m-walk-comm">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "臨床設計")}</div>
+              <h3>九大步行適應能力、上下樓梯與社區移動</h3>
+            </div>
+            ${saveButtonHtml("m-walk-comm", "社區步行適應與上下樓梯", "mobility", "walk")}
+          </div>
+          <p><strong>九大步行適應能力：</strong>① 起步與急停、② 加速減速、③ 轉彎掉頭側移、④ 跨門檻繞障礙、⑤ 上下樓梯斜坡、⑥ 磁磚草地不平地面、⑦ 窄走道電梯人群、⑧ 提物交談看路標、⑨ 交通路線判斷。</p>
+          <div class="grid-2" style="margin:10px 0;">
+            <div class="widget-result"><strong>上樓梯重點</strong><p style="font-size:13.5px;margin:4px 0 0;">抬腳定位、髖膝向心推進與承重、階高適應。</p></div>
+            <div class="widget-result"><strong>下樓梯重點</strong><p style="font-size:13.5px;margin:4px 0 0;">視覺感覺找下一階、下肢離心減速、重心控制與較高心理負荷。</p></div>
+          </div>
+          <p style="font-size:14px;">不將交替上下樓梯一律視為最終目標，配合扶手或逐階安全抵達同樣重要。社區步速方面，Perry 速度分層（＜0.4 / 0.4–0.8 / ＞0.8 m/s，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2587153/" target="_blank" rel="noopener">Bowden 2008</a>）屬研究參考；<a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">van de Port (2008, n=102 三年橫斷面)</a> 證實社區步行深受平衡、動作、耐力與輔具影響，過馬路應依真實路口寬度與號誌評估。</p>
+          ${xlinkHtml([
+            { tab: "training", sub: "grading", gradeTask: "walk", anchor: "t-grad-12", label: "開啟步行與代償步態分級工具" },
+            { tab: "training", sub: "dualtask", anchor: "t-dt-mat", label: "前往雙重任務設計器" }
+          ])}
+        </div>
+      `;
+    } else if (cur === "other") {
+      body = `
+        <div class="card" id="m-oth-wc">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "臨床設計")}</div>
+              <h3>輪椅移動：手動、電動與座位適配</h3>
+            </div>
+            ${saveButtonHtml("m-oth-wc", "手動、電動輪椅與座位適配", "mobility", "other")}
+          </div>
+          <p><a href="https://www.who.int/publications/i/item/9789240074521" target="_blank" rel="noopener">WHO 2023 輪椅提供指引</a>強調個別評估、選擇、適配、訓練與追蹤。輪椅是提早恢復自主活動與社會參與的重要工具：</p>
+          <div class="grid-3">
+            <div class="widget-result">
+              <strong>手動輪椅</strong>
+              <p style="font-size:13.5px;margin:6px 0 0;">雙手、單手單腳（hemi-propulsion）與雙足推進、轉向倒退與路面適應。日本多中心觀察研究（n=74，2022 正式出版）顯示推進距離與 FIM 恢復相關，但屬觀察設計且信賴區間寬，不可直接證實因果（<a href="https://pubmed.ncbi.nlm.nih.gov/33026844/" target="_blank" rel="noopener">PubMed</a>）。</p>
+            </div>
+            <div class="widget-result">
+              <strong>電動輪椅</strong>
+              <p style="font-size:13.5px;margin:6px 0 0;">操控介面、速度方向、視覺搜尋與急停。<a href="https://pubmed.ncbi.nlm.nih.gov/20382293/" target="_blank" rel="noopener">Mountain et al. (2010)</a> 無對照先導研究（n=10，6 人具忽略）顯示 WST-P 由 25.5% 升至 71.5%，樣本小不可推論所有忽略者皆可安全獨駕。</p>
+            </div>
+            <div class="widget-result">
+              <strong>座位與姿勢適配</strong>
+              <p style="font-size:13.5px;margin:6px 0 0;">座高、座深、骨盆軀幹與患側上肢支撐、足部定位與減壓。座高非越低越好，須兼顧足推、轉位高度、姿勢與坐骨壓力。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="m-oth-floor">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("desg", "安全原則")}</div>
+              <h3>地板活動、地板起身與真實跌倒應變</h3>
+            </div>
+            ${saveButtonHtml("m-oth-floor", "地板活動與真實跌倒醫療警訊", "mobility", "other")}
+          </div>
+          <div class="callout callout-alert">
+            <strong>真實跌倒後「不宜自行移動」醫療警訊：</strong>練習地板起身與真實跌倒要不要起身是兩回事。若跌倒後懷疑骨折、頭頸撞擊、新發中風症狀、疑似失去意識或劇烈疼痛，<strong>應原地保持冷靜、保暖並立即求助就醫，切勿為爬向電話或家具而強行移動</strong>。
+          </div>
+          <ul>
+            <li><strong>地板活動訓練</strong>：依關節耐受度練習翻身、地板坐、四足跪、高跪與半跪轉換（非所有個案適用）。</li>
+            <li><strong>地板起身訓練</strong>：在安全防護下探索利用穩固家具與輔具之個別起身策略。</li>
+            <li><strong>無法自行起身預案</strong>：預先規劃求救按鈕／手機可及位置、照顧者支援與應變流程。</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>功能性移動｜這個動作怎麼完成？卡關怎麼練？</h2>
+        <p>五大情境分類（非固定訓練順序），整合多系統困難假設、觀察線索與具體練習切入點。</p>
+      </div>
+      <div class="subtab-bar">
+        ${tabs.map(t => `<button class="subtab-btn ${cur === t.id ? "active" : ""}" type="button" data-sub-tab="mobility" data-sub-val="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${body}
+    `;
+  }
+
+  function renderTraining() {
+    const cur = state.sub.training;
+    const tabs = [
+      { id: "directions", label: "七大訓練方向" },
+      { id: "grading", label: "多任務分級工具" },
+      { id: "learning", label: "動作學習與回饋" },
+      { id: "dualtask", label: "雙重任務設計" },
+      { id: "aerobic", label: "有氧運動處方" }
+    ];
+    let body = "";
+
+    const stepperHtml = `
+      <div class="step-row">
+        <div class="step-box">
+          <span class="step-tag">組課第 1 步</span>
+          <strong>先定今天想解決的生活瓶頸</strong>
+          <span>例如：起不來、坐下重摔、走路膝過伸、走 5 分鐘就累。</span>
+        </div>
+        <div class="step-box">
+          <span class="step-tag">組課第 2 步</span>
+          <strong>選對應的訓練方向與方法</strong>
+          <span>決定今天主要練最大肌力、發力速度、協調、平衡、步態還是心肺。</span>
+        </div>
+        <div class="step-box">
+          <span class="step-tag">組課第 3 步</span>
+          <strong>用分級工具調到「做得到但有挑戰」</strong>
+          <span>調整椅高、支撐、速度、目標與回饋，最後檢核能否遷移回生活。</span>
+        </div>
+      </div>
+    `;
+
+    if (cur === "directions") {
+      const dirs = [
+        { id: "d1", label: "01 肌力與發力速度" },
+        { id: "d2", label: "02 動作控制與協調" },
+        { id: "d3", label: "03 軀幹與骨盆" },
+        { id: "d4", label: "04 姿勢與平衡" },
+        { id: "d5", label: "05 功能移動與步態" },
+        { id: "d6", label: "06 雙重任務" },
+        { id: "d7", label: "07 心肺與有氧" }
+      ];
+      let dBody = "";
+      if (state.trainDir === "d1") {
+        dBody = `
+          <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "處方架構")}</div>
+          <h4>方向 01｜肌力與發力速度（通用阻力訓練設計架構）</h4>
+          <p>不只適用於坐到站，設計髖屈肌、髖外展肌、踝背屈肌或軀幹阻力訓練時，均可依以下七個面向規劃（<a href="https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/4-lower-extremity-balance-mobility-and-aerobic-training" target="_blank" rel="noopener">CSBPR 2025</a> 支持輕至中度下肢障礙者進行阻力訓練以改善肌力與動作功能）：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>設計面向</th><th>臨床規劃重點（適用各肌群與功能動作）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 訓練目的</strong></td><td>明確區分最大肌力、功率（動態快速）、發力速度（快速啟動意圖）、離心控制或肌耐力。</td></tr>
+              <tr><td><strong>2. 起始能力</strong></td><td>依主動出力分層：減重／主動輔助（側躺、滑板、FES）→ 抗重力運動 → 漸進承受阻力。</td></tr>
+              <tr><td><strong>3. 訓練負荷</strong></td><td>運用 RM、RPE、RIR 與動作品質評估（RIR 與 Borg CR10 不可直接換算；動作變慢亦可能源自神經疲勞或疼痛）。</td></tr>
+              <tr><td><strong>4. 訓練劑量</strong></td><td>參考起點：肌力約 8–12 次×2–3 組、每週 2–3 天、休息 1.5–2 分；功率採較低次數（6–8 次）與充裕休息保速度品質；依共病個別調整。</td></tr>
+              <tr><td><strong>5. 阻力來源</strong></td><td>重力與體重、徒手阻力、彈力帶（末段阻力增）、沙包啞鈴、機械與滑輪設備。</td></tr>
+              <tr><td><strong>6. 漸進條件</strong></td><td>調整負荷、速度、活動範圍、總量；減少扶手或改單腳會同步大幅提高平衡需求。</td></tr>
+              <tr><td><strong>7. 成效與轉移</strong></td><td>追蹤出力改變與真實生活表現；整合 <a href="https://pubmed.ncbi.nlm.nih.gov/39406459/" target="_blank" rel="noopener">Noguchi (2025 BJSM)</a> 與 <a href="https://pubmed.ncbi.nlm.nih.gov/40990154/" target="_blank" rel="noopener">Saunders (2025 Cochrane)</a>，阻力訓練增力明確但轉移受任務影響，整體計畫須搭配任務特異練習。</td></tr>
+            </tbody>
+          </table></div>
+          <h4>實作示範：同樣練「坐到站」的六種切入目的</h4>
+          <p style="font-size:14px;"><strong>最大肌力</strong>（降座高或負重）｜<strong>肌肉功率／發力速度</strong>（安全椅高下聽口令快速可控起身）｜<strong>離心控制</strong>（站到坐分段緩慢下降或懸停）｜<strong>肌耐力</strong>（可耐受負荷拉高連續次數）｜<strong>姿勢控制</strong>（減少手撐與站穩停頓）｜<strong>生活遷移</strong>（轉至沙發、餐椅與馬桶演練）。</p>
+        `;
+      } else if (state.trainDir === "d2") {
+        dBody = `
+          <div class="tier-row">${tierBadge("desg", "訓練菜單")}</div>
+          <h4>方向 02｜動作控制與協調（八大訓練目標）</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>訓練目標</th><th>具體練習設計</th></tr></thead>
+            <tbody>
+              <tr><td><strong>選擇性動作</strong></td><td>不同支撐條件下的髖、膝、踝分離動作（如坐姿伸膝時維持腳掌放鬆或輕勾）。</td></tr>
+              <tr><td><strong>多關節協調</strong></td><td>髖膝踝組合（滑行屈伸）與軀幹－骨盆連動控制。</td></tr>
+              <tr><td><strong>力量調節</strong></td><td>區分主觀輕重踩踏 vs. 使用體重計／壓力回饋之客觀目標數值。</td></tr>
+              <tr><td><strong>方向與幅度控制</strong></td><td>地上貼數字／顏色目標依口令精準點踏、不同距離伸手取物。</td></tr>
+              <tr><td><strong>動作時序</strong></td><td>依序啟動、連續動作與節拍器／音樂節律提示。</td></tr>
+              <tr><td><strong>動作切換</strong></td><td>屈伸交替、前進轉後退、起步與聽口令急停。</td></tr>
+              <tr><td><strong>動作流暢性</strong></td><td>連續移位、轉向與反覆功能動作銜接。</td></tr>
+              <tr><td><strong>感覺動作整合</strong></td><td>結合鏡子、觸覺提示與位置回饋，引導自我修正。</td></tr>
+            </tbody>
+          </table></div>
+        `;
+      } else if (state.trainDir === "d3") {
+        const trunkMap = {
+          active: { title: "主動活動", ex: "骨盆前後傾、側躺胸廓骨盆旋轉、坐姿側移、軀幹屈伸與站姿轉身。", cond: "仰躺、側躺、坐姿、站姿皆可依安全自由選配，無固定進階順序。" },
+          stable: { title: "姿勢穩定與抗方向控制", ex: "維持任務排列對抗重力、抵抗治療師輕微外部旋轉或側彎推力。", cond: "調整支撐面、雙足踩地承重、手部支撐與維持時間。" },
+          str: { title: "肌力與耐力", ex: "橋式、適當阻力下軀幹屈伸／側向／旋轉、反覆或持續姿勢維持。", cond: "調整外力臂、阻力方向、重複次數、休息與疲勞管理。" },
+          coord: { title: "分節協調與呼吸整合", ex: "胸廓與骨盆分離或協同切換（坐姿移位、翻身）、避免不必要憋氣僵硬。", cond: "由減重平面漸進至承重平面；四足跪與高跪依膝痛與患肩安全評估，非必經階段。" },
+          dyn: { title: "動態調適與功能整合", ex: "跨中線伸手、保護下外力調適、嵌入穿褲、如廁擦拭與轉位。", cond: "調整伸手距離速度、感覺回饋漸減與真實家具情境。" }
+        };
+        const tk = trunkMap[state.trunkGoal];
+        dBody = `
+          <div class="tier-row">${tierBadge("desg", "訓練設計")}</div>
+          <h4>方向 03｜軀幹與骨盆控制（先選目的，再選姿勢）</h4>
+          <div class="widget-box">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">點選今天想訓練的軀幹控制目的：</div>
+            <div class="chip-group">
+              ${Object.keys(trunkMap).map(k => `<button class="choice-chip ${state.trunkGoal === k ? "active" : ""}" type="button" data-trunk-goal="${k}">${trunkMap[k].title}</button>`).join("")}
+            </div>
+            <div class="widget-result">
+              <strong>${tk.title}</strong>
+              <p style="margin:6px 0 4px;font-size:14px;"><strong>可選練習：</strong>${tk.ex}</p>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-muted);"><strong>姿勢與條件調整：</strong>${tk.cond}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.trainDir === "d4") {
+        const reachMap = {
+          sit: {
+            ap: "在穩固座面與雙足踏實支撐下，向前上方或斜前方取物再平順回正；調整物距、高度與物品重量。",
+            lat: "在適當座面與足部支撐下，左右移動身體取得側方物品並控制回正；調整側移距離與是否需跨中線。",
+            rot: "坐姿下轉身取側後方物品並放回桌面，訓練胸廓旋轉、視覺掃描與坐姿動態穩定。"
+          },
+          stand: {
+            ap: "站姿安全防護下，向前取檯面物品或微彎腰拿低處物品，練習前後向穩定極限與踝／髖策略。",
+            lat: "站姿左右重心轉移取側方物品（可搭配跨步），練習單側承重與額狀面骨盆控制。",
+            rot: "站姿轉頭轉身取後方櫃子物品，整合視覺搜尋、前庭穩定與雙足樞軸控制。"
+          }
+        };
+        const reachText = reachMap[state.reachPosture][state.reachDir];
+        dBody = `
+          <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "訓練設計")}</div>
+          <h4>方向 04｜姿勢與平衡控制（六大設計＋同一動作多目的示範）</h4>
+          <p>加拿大 2025 指引建議同時考量預期性與反應性平衡控制：</p>
+          <div class="widget-box">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">概念示範：同一個「伸手取物」怎麼依姿勢與方向變化設計？</div>
+            <div class="chip-group">
+              <button class="choice-chip terra ${state.reachPosture === "sit" ? "active" : ""}" type="button" data-reach-p="sit">坐姿</button>
+              <button class="choice-chip terra ${state.reachPosture === "stand" ? "active" : ""}" type="button" data-reach-p="stand">站姿</button>
+              <button class="choice-chip ${state.reachDir === "ap" ? "active" : ""}" type="button" data-reach-d="ap">前後方向</button>
+              <button class="choice-chip ${state.reachDir === "lat" ? "active" : ""}" type="button" data-reach-d="lat">左右方向</button>
+              <button class="choice-chip ${state.reachDir === "rot" ? "active" : ""}" type="button" data-reach-d="rot">旋轉方向</button>
+            </div>
+            <div class="widget-result">
+              <p style="margin:0;font-size:14px;"><strong>訓練構想：</strong>${reachText}</p>
+            </div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>平衡訓練方向</th><th>具體練習例子</th><th>主要分級條件</th></tr></thead>
+            <tbody>
+              <tr><td><strong>靜態平衡</strong></td><td>坐姿與站姿維持</td><td>支撐需求、維持時間、支撐面</td></tr>
+              <tr><td><strong>主動動態平衡</strong></td><td>多方向取物、彎腰、側移回正</td><td>距離、速度、方向、回正控制</td></tr>
+              <tr><td><strong>預期性控制（APA）</strong></td><td>抬手、抬腳點踏板、起步、搬運</td><td>動作速度、負荷重量</td></tr>
+              <tr><td><strong>反應性控制</strong></td><td>專業保護下失衡恢復（踝／髖／跨步／保護抓握）</td><td>干擾方向、程度、可預期性（須防護）</td></tr>
+              <tr><td><strong>感覺整合</strong></td><td>不同光線、視覺背景、轉頭與軟硬地</td><td>視覺背景、頭位移動、地面材質</td></tr>
+              <tr><td><strong>功能性平衡</strong></td><td>穿衣、備餐、轉身開門、社區移動</td><td>任務複雜度與環境干擾</td></tr>
+            </tbody>
+          </table></div>
+        `;
+      } else if (state.trainDir === "d5") {
+        dBody = `
+          <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "訓練菜單")}</div>
+          <h4>方向 05｜功能性移動（涵蓋床上、坐姿、起坐、轉位與代償步態）</h4>
+          <div class="callout callout-warn"><strong>先分清楚四件事：</strong>高重複、高動作難度、高阻力與高心肺強度是不同的訓練刺激。</div>
+          <h4>一、跨移動任務的四大組織方式（<a href="https://pubmed.ncbi.nlm.nih.gov/27841442/" target="_blank" rel="noopener">French 2016 Cochrane</a>）</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>練習組織方式</th><th>床上／坐姿／起坐／轉位範例</th><th>步行與社區範例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>簡化整體任務</strong></td><td>減摩擦練完整翻身、調高椅面練完整坐到站、平高床椅練完整轉位。</td><td>寬敞平坦無障礙走廊搭配合適輔具練完整步行。</td></tr>
+              <tr><td><strong>針對困難部分練習</strong></td><td>單練離椅前骨盆前傾、站到坐最後 15 公分減速、床上抬臀卸重，再接回整體。</td><td>分腿站姿單練患腳後推蹬、單練患腳微屈承重控制。</td></tr>
+              <tr><td><strong>變異任務練習</strong></td><td>不同軟硬床墊翻身、不同高度座椅（餐椅／沙發／馬桶）起坐、左右雙向轉位。</td><td>快慢變速、S 形繞錐、跨低障、不同地面與門檻。</td></tr>
+              <tr><td><strong>功能性循環訓練</strong></td><td>躺到坐 → 坐姿移位 → 起身 → 轉位至輪椅 → 站到坐反覆循環。</td><td>起身 → 步行 10 公尺 → 轉彎繞錐 → 跨障 → 坐下循環；發病逾 6 個月且具步行能力者可依評估採中高強度步行（<a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">APTA 2020</a>）。</td></tr>
+            </tbody>
+          </table></div>
+          <h4>二、代償步態對應訓練切入點</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>常見步態瓶頸</th><th>直接可做的訓練切入點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>僵硬膝／擺盪淨空不足</strong></td><td>後腳推蹬順勢屈膝分解、跨低軟棒或障礙、窄通道視覺導引行走；垂足同步評估 AFO／FES。</td></tr>
+              <tr><td><strong>支撐期膝過伸</strong></td><td>確認踝背屈與鞋具／AFO 後，鏡子回饋下練患腳小角度微屈（依個案調整）重心前後移與健腳點踏板。</td></tr>
+              <tr><td><strong>支撐期軟腳／屈膝</strong></td><td>靠牆微蹲等長維持、雙手扶高桌微蹲伸直、低階登階與調高椅面起坐。</td></tr>
+              <tr><td><strong>骨盆下墜／軀幹側傾</strong></td><td>患腳承重＋健腳點前方／側方踏板、扶牆側向跨步、彈力帶橫移。</td></tr>
+              <tr><td><strong>步長不對稱／推進不足</strong></td><td>先釐清原因與目標；若健腳短，先練患腳單腳穩定時間與患側後腳推蹬，再視需要配視覺標記。</td></tr>
+            </tbody>
+          </table></div>
+          ${xlinkHtml([{ tab: "mobility", sub: "walk", anchor: "m-walk-comp", label: "回看七類代償步態完整拆解" }])}
+        `;
+      } else if (state.trainDir === "d6") {
+        dBody = `
+          <div class="tier-row">${tierBadge("desg", "訓練菜單")}</div>
+          <h4>方向 06｜雙重任務與複合動作</h4>
+          <p>動作難度與第二任務分開設定，並搭配優先策略與雙項表現四格判讀。</p>
+          ${xlinkHtml([{ tab: "training", sub: "dualtask", anchor: "t-dt-mat", label: "開啟雙重任務設計器與 DTC 計算機" }])}
+        `;
+      } else if (state.trainDir === "d7") {
+        dBody = `
+          <div class="tier-row">${tierBadge("evid", "臨床實證")}</div>
+          <h4>方向 07｜心肺適能與有氧運動</h4>
+          <p>完整 FITT-VP 處方、HRR 計算、非步行者方案與運動前中後安全監測。</p>
+          ${xlinkHtml([{ tab: "training", sub: "aerobic", anchor: "t-aer-fitt", label: "開啟有氧運動處方與 HRR 計算機" }])}
+        `;
+      }
+
+      const dirTitle = dirs.find(d => d.id === state.trainDir).label;
+      body = `
+        ${stepperHtml}
+        <div class="card" id="t-dir-card">
+          <div class="card-head">
+            <h3>七大訓練方向設計庫</h3>
+            ${saveButtonHtml("t-dir-" + state.trainDir, "訓練設計：" + dirTitle, "training", "directions", { trainDir: state.trainDir, anchor: "t-dir-card" })}
+          </div>
+          <div class="chip-group">
+            ${dirs.map(d => `<button class="choice-chip ${state.trainDir === d.id ? "active" : ""}" type="button" data-train-dir="${d.id}">${d.label}</button>`).join("")}
+          </div>
+          ${dBody}
+        </div>
+      `;
+    } else if (cur === "grading") {
+      const taskData = {
+        sts: {
+          title: "坐到站 ＆ 站到坐",
+          items: {
+            height: { label: "椅面高度與軟硬", easier: "調高椅面、換硬椅面（縮短離座力臂，降低下肢瞬間推力門檻）。", harder: "降低椅面、換較軟沙發或矮凳（擴大動作範圍，提高力矩與控制需求）。", note: "提高椅面雖好起身，但會減少肌力刺激；改椅高也會重新分配髖、膝、踝負荷。" },
+            support: { label: "手部支撐與環境", easier: "雙手扶穩固扶手或前方高桌協助分擔負荷與穩定。", harder: "雙手改為單手輕觸、雙手抱胸或手持輕物起坐。", note: "撤除扶手會同時大幅提高平衡需求，有時反而讓有效重複次數變少；不應改扶彈力帶等不穩定面。" },
+            foot: { label: "雙足擺位與承重", easier: "雙足適度後收並放穩止滑面，讓重心較快進入支撐面。", harder: "微調健腳前移半步（誘發患腳多承重）或站於軟墊上起坐。", note: "實際承重比例須觀察確認，對部分中風個案「對稱承重」本身就比微偏健側更難。" },
+            speed: { label: "速度、停頓與負荷", easier: "固定舒適節奏、每做 3–5 下充分休息。", harder: "安全下練快速起身（練功率）、站到坐中途懸停 1 秒，或抱重物起坐。", note: "加快起身有時會借用動量反而省力；放慢下降會同時改變持續時間、負荷與速度的交互控制需求，不可一律視為單純降階或進階。" }
+          }
+        },
+        stand: {
+          title: "站姿平衡與跨步",
+          items: {
+            height: { label: "支撐面寬度（BOS）", easier: "雙足與肩同寬或微寬站姿，增加基礎穩定。", harder: "併腳、半前後腳、前後腳站立，或健腳輪流踩踏板練患腳單腳支撐。", note: "支撐面過寬會限制側向重心轉移練習；縮窄支撐面時須隨時確保防跌防護。" },
+            support: { label: "外在支撐與防護", easier: "雙手扶平行桿或高桌、治療師近身保護。", harder: "單手扶 → 單指輕觸 → 雙手離開支撐操作物品。", note: "外在支撐不只減輕負荷，也提供強烈觸覺定位線索，撤除後可能出現感覺依賴落差。" },
+            foot: { label: "地面與視覺條件", easier: "平坦硬地、明亮照明、前方固定目標點或鏡子回饋。", harder: "軟墊、斜坡、轉頭搜尋目標，或面對走廊人潮視覺干擾。", note: "閉眼或軟墊不適用於所有失衡者，特別是急症未排除或有嚴重本體覺缺損者。" },
+            speed: { label: "主動伸手與反應挑戰", easier: "小幅度、慢速、可預期的單方向重心轉移。", harder: "跨中線遠距離取物、不同高度撿物、專業保護下微幅非預期干擾。", note: "反應性干擾練習必須有專業防護，絕不可直接當成居家練習。" }
+          }
+        },
+        walk: {
+          title: "平地步行與代償步態",
+          items: {
+            height: { label: "步行環境與障礙", easier: "寬敞平坦無障礙治療室直線行走。", harder: "跨低障礙物、S 形繞錐、窄走道、門檻、上下斜坡與草地不平地面。", note: "過早進入複雜地面可能讓個案採取更僵硬的保守步態，失去流暢度。" },
+            support: { label: "輔具與視覺線索", easier: "使用合適助行器／四腳拐、依目標使用地面視覺導引線。", harder: "逐步降階輔具（須確認安全與不惡化代償）、移除地面標記改靠自然環境判斷。", note: "過早拿掉輔具若導致患側完全不敢承重或嚴重軀幹側傾，反而不利步態學習。" },
+            foot: { label: "步速、節律與轉向", easier: "自選舒適慢速、直線走完停下再轉身。", harder: "聽口令加減速（快慢切換）、行進中急停、左右轉頭看路標、連續 180° 轉向。", note: "安全下微幅提速有時能改善僵硬膝的擺盪慣性，但須同步監測絆倒與心肺負荷。" },
+            speed: { label: "距離、間歇與複合任務", easier: "短距離分段走（如 10–15 公尺即坐下休息），單純專心走路。", harder: "拉長連續步行時間與步數、加入提物／端水或邊走邊交談（雙重任務）。", note: "縮短休息會讓肌力與動作品質下降；高跌倒風險者應優先確保步行安全。" }
+          }
+        },
+        bed: {
+          title: "床上翻身與移位",
+          items: {
+            height: { label: "床面軟硬與摩擦力", easier: "較硬支撐佳之床墊、減少厚重棉被阻力或使用滑布輔助。", harder: "轉移至家中真實軟硬度床墊與蓋被情境演練。", note: "過軟床墊會吸收旋轉與抬臀動量，初期調整環境常能立刻提升主動參與。" },
+            support: { label: "外部輔助與床頭高度", easier: "善用床欄借力、視醫療安全考量微調床頭高度輔助移位或坐起。", harder: "逐步減少拉床欄依賴，改以手撐床面與核心／下肢主動配合。", note: "調整床頭高度須先確認無顱內壓、呼吸、胃食道逆流或管路禁忌；允許合理替代策略（如整塊翻身）。" },
+            foot: { label: "動作分段與肢體擺位", easier: "先協助擺好患側屈膝與患肩安全前突位置，分段提示（先移臀再移肩）。", harder: "由個案自行調整起始擺位並連續完成翻身→移位→坐起。", note: "翻身轉頭若誘發短暫劇烈眩暈，須優先評估 BPPV 或其他前庭原因。" },
+            speed: { label: "照護配合與夜間實境", easier: "白光明亮環境下，由治療師口頭一步步引導。", harder: "減少口頭提示，結合實際穿脫褲、換尿布抬臀與夜間微光環境練習。", note: "留意導尿管、點滴管路與壓傷疼痛對動作意願的影響。" }
+          }
+        }
+      };
+      const tObj = taskData[state.gradeTask];
+      const adjObj = tObj.items[state.gradeAdj] || Object.values(tObj.items)[0];
+      body = `
+        <div class="card" id="t-grad-12">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("desg", "互動分級工具")}</div>
+              <h3>多任務訓練難度分級工具（先選動作，再選要調的條件）</h3>
+            </div>
+            ${saveButtonHtml("t-grad-12", "多任務訓練條件分級工具", "training", "grading")}
+          </div>
+          <p>同一個調整往往會<strong>降低某種能力需求，卻同時增加另一種需求</strong>。先點選訓練動作，再選條件即可對照調整方向與交換提醒：</p>
+          <div class="widget-box">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">1. 選擇訓練動作：</div>
+            <div class="chip-group">
+              ${Object.keys(taskData).map(k => `<button class="choice-chip terra ${state.gradeTask === k ? "active" : ""}" type="button" data-grade-task="${k}">${taskData[k].title}</button>`).join("")}
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">2. 選擇要調整的訓練條件：</div>
+            <div class="chip-group">
+              ${Object.keys(tObj.items).map(k => `<button class="choice-chip ${state.gradeAdj === k ? "active" : ""}" type="button" data-grade-adj="${k}">${tObj.items[k].label}</button>`).join("")}
+            </div>
+            <div class="widget-result">
+              <h4 style="margin:0 0 10px;color:var(--teal-dark);">${tObj.title}｜${adjObj.label}</h4>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div style="background:#F6FAF9;border:1px solid #C6D8D6;border-radius:8px;padding:11px 13px;">
+                  <strong style="color:var(--teal-dark);font-size:13.5px;">▼ 想調簡單一點（建立成功經驗）</strong>
+                  <p style="margin:5px 0 0;font-size:14px;">${adjObj.easier}</p>
+                </div>
+                <div style="background:#FBF3EA;border:1px solid #E7CEB5;border-radius:8px;padding:11px 13px;">
+                  <strong style="color:var(--terra);font-size:13.5px;">▲ 想調有挑戰一點（往生活推進）</strong>
+                  <p style="margin:5px 0 0;font-size:14px;">${adjObj.harder}</p>
+                </div>
+              </div>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-muted);"><strong>臨床交換提醒：</strong>${adjObj.note}</p>
+            </div>
+          </div>
+          <h4>完整 12 項可調訓練條件快速清單</h4>
+          <p style="font-size:14px;">① 支撐面（BOS）、② 外在支撐、③ 重力與椅高、④ 速度與節奏、⑤ 動作範圍（ROM）、⑥ 負荷與阻力、⑦ 雙側／單側承重比例、⑧ 視覺條件、⑨ 地面材質與環境干擾、⑩ 任務複雜度與雙重任務、⑪ 重複次數與組間休息、⑫ 回饋頻率與提示線索。</p>
+        </div>
+      `;
+    } else if (cur === "learning") {
+      body = `
+        <div class="card" id="t-learn-3">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>當下做得比較好 ≠ 已經學會：動作學習三大成果</h3>
+            </div>
+            ${saveButtonHtml("t-learn-3", "動作學習三大成果與回饋架構", "training", "learning")}
+          </div>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="widget-result"><strong>習得（Acquisition）</strong><p style="font-size:13.5px;margin:4px 0 0;">練習當下在引導下表現進步。</p></div>
+            <div class="widget-result"><strong>保留（Retention）</strong><p style="font-size:13.5px;margin:4px 0 0;">隔一段時間沒有提醒後，仍能維持所學方式。</p></div>
+            <div class="widget-result"><strong>遷移（Transfer）</strong><p style="font-size:13.5px;margin:4px 0 0;">換到家中沙發、餐椅或馬桶仍能做到。</p></div>
+          </div>
+          <h4>練習設計參數與七類回饋</h4>
+          <ul>
+            <li><strong>區分維度</strong>：「固定 vs. 變異練習（條件是否改變）」與「區段 vs. 隨機練習（任務是否交錯）」是不同維度；另包含整體／部分、集中／分散、示範與動作觀察、動作想像、錯誤探索與自我監測。</li>
+            <li><strong>注意焦點</strong>：不簡化為「注意身體不好、注意外界較好」，陌生動作初期可用內在焦點理解，再依個案反應探索有效提示。</li>
+            <li><strong>七類回饋</strong>：內在回饋（感腳底踩穩）、結果回饋 KR（成功站起五次）、表現回饋 KP（身體較早往前移）、同步回饋、終末回饋、漸減回饋與自我控制回饋。</li>
+          </ul>
+        </div>
+
+        <div class="card" id="t-learn-10">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("mech", "基礎機制")}</div>
+              <h3>Kleim 與 Jones（2008）十項經驗依賴性神經可塑性原則</h3>
+            </div>
+            ${saveButtonHtml("t-learn-10", "十項神經可塑性原則", "training", "learning")}
+          </div>
+          <p style="font-size:14px;color:var(--ink-muted);">基礎神經可塑性原理，不等於已確定中風臨床劑量之處方（<a href="https://pubmed.ncbi.nlm.nih.gov/18230848/" target="_blank" rel="noopener">PubMed</a>）：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>原則</th><th>臨床理解</th><th>原則</th><th>臨床理解</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Use it or lose it</strong></td><td>缺少使用可能造成能力衰退</td><td><strong>6. Time matters</strong></td><td>時機與時間點影響可塑性</td></tr>
+              <tr><td><strong>2. Use it and improve it</strong></td><td>特定能力可透過主動使用發展</td><td><strong>7. Salience matters</strong></td><td>對個案有意義的經驗驅動學習</td></tr>
+              <tr><td><strong>3. Specificity</strong></td><td>練習內容決定適應方向</td><td><strong>8. Age matters</strong></td><td>年齡影響神經可塑性特徵</td></tr>
+              <tr><td><strong>4. Repetition matters</strong></td><td>足夠重複量具重要性</td><td><strong>9. Transference</strong></td><td>一種經驗可能促進其他學習</td></tr>
+              <tr><td><strong>5. Intensity matters</strong></td><td>訓練強度需要考量</td><td><strong>10. Interference</strong></td><td>一種經驗也可能干擾其他學習（代償是否調整須權衡獨立性與長期代價）</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      `;
+    } else if (cur === "dualtask") {
+      const mOpts = [
+        { id: "ssit", label: "靜態坐姿" },
+        { id: "dsit", label: "動態坐姿" },
+        { id: "stand", label: "站姿與跨步" },
+        { id: "walk", label: "基本步行" },
+        { id: "comm", label: "複雜環境移動" }
+      ];
+      const dtExamples = {
+        cog: {
+          low: { ssit: "坐穩＋單純報數或唸出顏色", dsit: "坐姿取物＋回答是非題", stand: "站姿承重＋說出常見物品名", walk: "直線平地走＋簡單報數", comm: "繞過簡單障礙＋聽指令停步" },
+          mid: { ssit: "坐穩＋語意流暢（列舉水果）", dsit: "坐姿移物＋連續減 3", stand: "站姿承重＋口頭物品分類", walk: "平地步行＋列舉類別詞彙", comm: "走廊避讓行人＋簡短問答" },
+          high: { ssit: "坐穩＋記憶回想與多步驟算術", dsit: "動態坐姿＋抑制干擾（Stroop 概念）", stand: "跨步＋快速語意切換", walk: "變速轉向走＋連續減 7", comm: "人潮環境＋邊走邊規劃路線找標示" }
+        },
+        mot: {
+          low: { ssit: "坐穩＋雙手傳接輕球", dsit: "坐姿前傾＋手持空杯", stand: "站姿＋手提空購物袋", walk: "直線平地走＋手持折疊傘", comm: "門檻跨越＋手拿輕便提袋" },
+          mid: { ssit: "坐穩＋扣鈕扣或開瓶蓋", dsit: "坐姿側移＋端半杯水", stand: "原地踏步＋雙手端托盤", walk: "平地轉向＋端半杯水", comm: "上下斜坡＋單手提重物" },
+          high: { ssit: "坐穩＋雙手精細裝配操作", dsit: "坐姿撿物＋維持手持液體平衡", stand: "多方向跨步＋邊走邊掏門禁卡", walk: "跨障行走＋邊走邊取出口袋物品", comm: "電梯與門扉操作＋雙手攜帶多件物品" }
+        }
+      };
+      const exText = dtExamples[state.dtMode][state.dtCog][state.dtMotor];
+      body = `
+        <div class="card" id="t-dt-mat">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("desg", "訓練設計")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>雙軸雙重任務設計器、優先策略與四格判讀</h3>
+            </div>
+            ${saveButtonHtml("t-dt-mat", "雙重任務設計器、優先策略與四格判讀", "training", "dualtask")}
+          </div>
+          <p>動作難度與第二任務獨立設定。須區分<strong>正式雙重任務</strong>（兩項可獨立計分的任務同時執行）與<strong>複合功能動作</strong>（如邊找貨架商品邊伸手拿取，兩者本身高度整合）。2024 年認知動作雙重任務統合分析（17 RCT、751 人）顯示可能改善功能平衡（BBS MD = 4.26），但對 TUG 與單任務步速未見顯著效果，整體證據確定性為極低至低（<a href="https://pubmed.ncbi.nlm.nih.gov/39716165/" target="_blank" rel="noopener">PubMed</a>）。</p>
+          <div class="widget-box">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">1. 選擇主要動作任務：</div>
+            <div class="chip-group">
+              ${mOpts.map(o => `<button class="choice-chip ${state.dtMotor === o.id ? "active" : ""}" type="button" data-dt-motor="${o.id}">${o.label}</button>`).join("")}
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">2. 選擇第二任務類型與難度：</div>
+            <div class="chip-group">
+              <button class="choice-chip ${state.dtMode === "cog" ? "active" : ""}" type="button" data-dt-mode="cog">動作＋認知</button>
+              <button class="choice-chip ${state.dtMode === "mot" ? "active" : ""}" type="button" data-dt-mode="mot">動作＋動作</button>
+              <button class="choice-chip ${state.dtCog === "low" ? "active" : ""}" type="button" data-dt-cog="low">低負荷</button>
+              <button class="choice-chip ${state.dtCog === "mid" ? "active" : ""}" type="button" data-dt-cog="mid">中負荷</button>
+              <button class="choice-chip ${state.dtCog === "high" ? "active" : ""}" type="button" data-dt-cog="high">高負荷</button>
+            </div>
+            <div class="widget-result">
+              <div style="font-size:12.5px;color:var(--ink-muted);">組合練習範例（實際難度依個案能力調整）：</div>
+              <div style="font-size:18px;font-weight:800;color:var(--teal-dark);margin:4px 0 6px;">${exText}</div>
+              <div style="font-size:13px;color:var(--ink-muted);"><strong>任務優先策略：</strong><strong>固定優先</strong>（一律以安全走穩為主，適合初期或高跌倒風險者）vs. <strong>變動優先</strong>（在安全防護下輪流練習偏重動作或偏重第二任務，訓練注意資源靈活切換）。停止行走再說話有時是合理安全策略，不可一律視為錯誤。</div>
+            </div>
+          </div>
+          <h4>雙重任務干擾的四種表現判讀（須結合實際觀察，不可單憑分數判定）</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>動作表現</th><th>第二任務表現</th><th>可能的臨床解讀</th></tr></thead>
+            <tbody>
+              <tr><td>維持</td><td>維持</td><td>在目前任務與環境條件下，尚可同時兼顧兩項需求。</td></tr>
+              <tr><td>下降</td><td>維持</td><td>注意力可能偏向第二任務（若屬高跌倒風險者須特別留意安全）。</td></tr>
+              <tr><td>維持</td><td>下降</td><td>可能採取「動作安全優先」策略，以犧牲第二任務來穩住身體。</td></tr>
+              <tr><td>下降</td><td>下降</td><td>目前雙重負荷可能已超出個案現階段的整合能力，宜調降其中一項難度。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card" id="t-dt-calc">
+          <div class="card-head"><h3>雙指標雙重任務成本（DTC）計算機（正值＝成本增加、表現下降）</h3></div>
+          <div class="widget-box">
+            <div class="form-grid">
+              <div class="field">
+                <label for="dtcType">動作指標方向</label>
+                <select id="dtcType">
+                  <option value="higher">數值越高越好（如步速 m/s）</option>
+                  <option value="lower">數值越低越好（如 TUG 秒數）</option>
+                </select>
+              </div>
+              <div class="field"></div>
+              <div class="field"><label for="mSingle">單獨動作表現（基準，須＞0）</label><input id="mSingle" type="number" min="0" step="0.05" value="0.80"></div>
+              <div class="field"><label for="mDual">雙重任務動作表現（不可為負）</label><input id="mDual" type="number" min="0" step="0.05" value="0.60"></div>
+              <div class="field"><label for="cSingle">單獨認知答題（基準，須＞0）</label><input id="cSingle" type="number" min="0" step="1" value="15"></div>
+              <div class="field"><label for="cDual">雙重任務答題（不可為負）</label><input id="cDual" type="number" min="0" step="1" value="12"></div>
+            </div>
+            <div class="metric-pair">
+              <div class="metric-tile" id="mDtcTile">
+                <div class="m-label">動作任務成本（Motor DTC）</div>
+                <div class="m-val" id="mDtcOut">25.0%</div>
+                <div class="m-note" id="mDtcNote">正值代表雙重任務下動作表現下降</div>
+              </div>
+              <div class="metric-tile" id="cDtcTile">
+                <div class="m-label">認知任務成本（Cognitive DTC）</div>
+                <div class="m-val" id="cDtcOut">20.0%</div>
+                <div class="m-note" id="cDtcNote">正值代表雙重任務下認知表現下降</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (cur === "aerobic") {
+      body = `
+        <div class="card" id="t-aer-fitt">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("desg", "運動處方")}</div>
+              <h3>完整 FITT-VP 有氧運動處方與長期習慣銜接</h3>
+            </div>
+            ${saveButtonHtml("t-aer-fitt", "完整有氧 FITT-VP 與 HRR 計算", "training", "aerobic")}
+          </div>
+          <p>依據 <a href="https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/4-lower-extremity-balance-mobility-and-aerobic-training" target="_blank" rel="noopener">CSBPR 2025</a> 與 <a href="https://pubmed.ncbi.nlm.nih.gov/31596465/" target="_blank" rel="noopener">AEROBICS 2019 Update</a>，完整處方應涵蓋以下面向：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>FITT-VP 面向</th><th>中風有氧訓練建議與臨床注意</th></tr></thead>
+            <tbody>
+              <tr><td><strong>F 頻率</strong></td><td>結構化有氧每週至少 <strong>3 天</strong>（建議持續至少 <strong>8 週</strong>）；其餘日子鼓勵輕度日常活動減少久坐。</td></tr>
+              <tr><td><strong>I 強度</strong></td><td>輕度：＜40% HRR／＜64% HRmax／Borg CR10＜4；中度：40–60% HRR／64–76% HRmax／CR10 4–5；高度（須醫療評估）：＞60% HRR／＞76% HRmax／CR10＞6。</td></tr>
+              <tr><td><strong>T 時間</strong></td><td>可採連續或間歇式；依耐受度從每次 <strong>5 分鐘以下</strong>起步，逐步累積至 <strong>20 分鐘以上</strong>（3–5 分鐘暖身與緩和不計入有效時間）。</td></tr>
+              <tr><td><strong>T 類型</strong></td><td>涵蓋非步行者：坐姿節律／主動輔助功率車、坐姿踏步、固定腳踏車、輪椅推進、間歇步行、跑步機與戶外健走（機器純被動帶動不等於有氧）。</td></tr>
+              <tr><td><strong>V 總運動量</strong></td><td>追蹤每週累積有效運動分鐘數與實際主動參與負荷。</td></tr>
+              <tr><td><strong>P 漸進與長期習慣</strong></td><td>先安全延長時間與頻率，再逐步提高強度；及早把治療室安排銜接為居家／社區可持續的生活習慣，並定期追蹤心肺反應與活動耐受。</td></tr>
+            </tbody>
+          </table></div>
+
+          <div class="widget-box">
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:10px;">HRR 目標心率計算（目標心率 = 安靜心率 + [最大心率 − 安靜心率] × 強度%）</div>
+            <div class="form-grid">
+              <div class="field"><label for="hrrAge">年齡（18–110 歲）</label><input id="hrrAge" type="number" min="18" max="110" value="60"></div>
+              <div class="field"><label for="hrrRest">安靜心率（30–160 bpm）</label><input id="hrrRest" type="number" min="30" max="160" value="70"></div>
+              <div class="field"><label for="hrrTestMax">運動測試實測最大心率（選填，須＞安靜心率）</label><input id="hrrTestMax" type="number" min="60" max="230" placeholder="留空則以 220−年齡 粗估"></div>
+              <div class="field"><label for="hrrPct">目標強度比例（% HRR）：<span id="hrrPctVal">50%</span></label><input id="hrrPct" type="range" min="20" max="85" step="5" value="50"></div>
+            </div>
+            <div class="metric-pair">
+              <div class="metric-tile" id="hrrMaxTile">
+                <div class="m-label">計算用最大心率</div>
+                <div class="m-val" id="hrrMaxOut">160 bpm</div>
+                <div class="m-note" id="hrrMaxSrc">粗估（220 − 年齡）</div>
+              </div>
+              <div class="metric-tile" id="hrrTargetTile">
+                <div class="m-label">理論目標心率</div>
+                <div class="m-val" id="hrrTargetOut">115 bpm</div>
+                <div class="m-note" id="hrrZone">中度區間（40–60% HRR）</div>
+              </div>
+            </div>
+            <p style="font-size:12.5px;color:var(--ink-muted);margin:10px 0 0;"><strong>重要限制：</strong>此計算僅供理解公式，非個人運動處方。220−年齡僅為粗估；服用 Beta-blockers 者若於穩定用藥下完成運動測試，仍可參考實測心率反應；RPE 亦受失語、認知與局部疲勞影響，不可將單一工具當作唯一監測依據。</p>
+          </div>
+          <h4>運動前、中、後與長期安全監測</h4>
+          <p style="font-size:14px;"><strong>運動前</strong>確認醫療穩定性、用藥、血壓心率與症狀；<strong>運動中</strong>監測心率、血壓、呼吸、RPE 與動作品質；<strong>運動後</strong>追蹤症狀與血壓心率恢復。遇新發胸痛、異常呼吸困難、近暈厥或新發神經症狀立即停訓並啟動醫療處置。</p>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>設計訓練｜今天可以怎麼練、怎麼調難度？</h2>
+        <p>從組課步驟、七大方向與阻力處方，到四任務分級工具、雙重任務與完整有氧 FITT-VP，直接落地到治療室。</p>
+      </div>
+      <div class="subtab-bar">
+        ${tabs.map(t => `<button class="subtab-btn ${cur === t.id ? "active" : ""}" type="button" data-sub-tab="training" data-sub-val="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${body}
+    `;
+  }
+
+  function renderEvidence() {
+    const cur = state.sub.evidence;
+    const tabs = [
+      { id: "approaches", label: "八大治療取向" },
+      { id: "tech", label: "輔具與復健科技" },
+      { id: "assess", label: "評量工具與 SRRR3" },
+      { id: "refs", label: "臨床指引與文獻庫" }
+    ];
+    let body = "";
+
+    if (cur === "approaches") {
+      body = `
+        <div class="card" id="e-app-8">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}${tierBadge("mech", "基礎機制")}</div>
+              <h3>八大臨床治療取向的核心思考與實證界線</h3>
+            </div>
+            ${saveButtonHtml("e-app-8", "八大治療取向與實證界線", "evidence", "approaches")}
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>治療取向</th><th>核心臨床推理與應用</th><th>現有實證界線</th></tr></thead>
+            <tbody>
+              <tr><td><strong>任務導向訓練（TOT）</strong></td><td>任務特異性、高重複、明確目標、環境條件與功能成果。</td><td>CSBPR 2025、ESO 2025 與 Cochrane 重複任務回顧核心主軸。</td></tr>
+              <tr><td><strong>動作再學習（MRP）</strong></td><td>功能性動作分析、缺失環節部分練習接回整體與生活轉移。</td><td>與現代任務特定訓練高度相容。</td></tr>
+              <tr><td><strong>現代 Bobath 取向</strong></td><td>動作分析、姿勢控制、感覺動作互動與主動動作促進（非單純被動誘發）。</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/33069609/" target="_blank" rel="noopener">Scrivener (2020)</a> 顯示下肢活動成果任務特異訓練優於 Bobath（SMD 0.48），Bobath 未優於其他介入。</td></tr>
+              <tr><td><strong>PNF</strong></td><td>對角線與骨盆／下肢模式、阻力與動作誘發。</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9225353/" target="_blank" rel="noopener">2022 系統性回顧</a>支持改善慢性中風部分平衡與步態之潛力，須考量研究差異與品質。</td></tr>
+              <tr><td><strong>系統／動態系統取向</strong></td><td>調整個人、任務與環境限制，引導探索多種可行動作策略。</td><td>現代動作控制與適應訓練重要理論基礎。</td></tr>
+              <tr><td><strong>生物力學／運動訓練</strong></td><td>肌力、功率、活動度、心肺適能與漸進負荷。</td><td>增力與心肺實證明確，轉移至功能須結合任務訓練。</td></tr>
+              <tr><td><strong>感覺動作取向</strong></td><td>感覺辨識、回饋、姿勢定向與感覺重新加權。</td><td>視特定缺損（如前庭、本體覺）選擇性納入。</td></tr>
+              <tr><td><strong>代償與適配取向</strong></td><td>輔具、替代動作策略與環境改造，優先擴展安全參與。</td><td>WHO 2023 與職能治療生活參與核心價值。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout"><strong>六維實證判讀通則：</strong>不以單一強／中／弱標籤概括整個療法，判讀時應同步檢視「研究對象、介入方式、比較對象、具體改善成果、證據確定性與臨床限制」。</div>
+        </div>
+      `;
+    } else if (cur === "tech") {
+      body = `
+        <div class="card" id="e-tech-all">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "臨床實證")}</div>
+              <h3>輔具與復健科技實證索引</h3>
+            </div>
+            ${saveButtonHtml("e-tech-all", "輔具與復健科技實證索引", "evidence", "tech")}
+          </div>
+          <div class="callout callout-warn">
+            <strong>機電／機器人輔助步行 2025 Cochrane 回顧（101 篇研究、4,224 人，<a href="https://pubmed.ncbi.nlm.nih.gov/40365867/" target="_blank" rel="noopener">Mehrholz et al., 2025</a>）：</strong><br>
+            搭配常規復健可提高恢復獨立步行機率（<strong>OR 1.65</strong>, 95% CI 1.21–2.25，中等確定性），但平均步速改善有限（<strong>+0.05 m/s</strong>）、6MWT 未見重要改善（<strong>+11 m</strong>）、訓練後長期追蹤效益仍不確定；且該回顧未找到依中風病程或起始步行能力分組的明確效果差異。加拿大 2025 指引亦不建議優先使用機器人取代傳統步態訓練。
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>科技／輔具類型</th><th>臨床目的與適用重點</th><th>主要限制與依據</th></tr></thead>
+            <tbody>
+              <tr><td><strong>移動輔具（手杖、四腳拐、助行器）</strong></td><td>擴大支撐面與安全感。</td><td>須個別評估高度、承重對稱與空間忽略影響。</td></tr>
+              <tr><td><strong>踝足矯具（AFO）</strong></td><td>擺盪淨空與支撐期力矩調整。</td><td>不可設固定角度，依嚴重度與膝控制調校（<a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 2021</a>）。</td></tr>
+              <tr><td><strong>NMES 與 FES</strong></td><td>極弱肌肉活化、垂足淨空與功能結合。</td><td>須結合主動參與意圖並留意皮膚與禁忌症。</td></tr>
+              <tr><td><strong>跑步機與減重步態（BWSTT）</strong></td><td>提升步數劑量、速度控制與心肺負荷。</td><td>作為地面步行輔助（CSBPR 2025），避免過度減重失去主動出力。</td></tr>
+              <tr><td><strong>機電輔助步行與外骨骼</strong></td><td>提供高劑量重複步態訓練與支撐。</td><td>參見上方 2025 Cochrane 結果；外骨骼受環境、穿戴與安全限制。</td></tr>
+              <tr><td><strong>生物回饋（肌電／壓力／感測）</strong></td><td>提供即時客觀 KP 表現回饋。</td><td>須規劃漸減回饋避免產生儀器依賴。</td></tr>
+              <tr><td><strong>VR 與體感訓練</strong></td><td>遊戲化環境、平衡與認知動作整合。</td><td>須確保防跌防護並銜接真實生活環境。</td></tr>
+              <tr><td><strong>動作觀察（AOT）與動作想像（MI）</strong></td><td>適合認知溝通許可者作為實體練習輔助。</td><td>不取代主動身體訓練。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      `;
+    } else if (cur === "assess") {
+      const is02 = state.facLevel === "fac02";
+      body = `
+        <div class="card" id="e-ass-srrr3">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("cons", "專家共識")}${tierBadge("evid", "臨床實證")}</div>
+              <h3>SRRR3 國際核心評量共識（八項核心工具與 FAC 分流）</h3>
+            </div>
+            ${saveButtonHtml("e-ass-srrr3", "SRRR3 八項核心評量與 FAC 分流", "evidence", "assess")}
+          </div>
+          <p>2024 年第三屆中風復健圓桌共識（<a href="https://pubmed.ncbi.nlm.nih.gov/37824730/" target="_blank" rel="noopener">Van Criekinge et al., 2024</a>）推薦八項核心工具：<strong>FMA-LE、TIS、Mini-BESTest、BBS、FAC、10MWT、6MWT、DGI</strong>。</p>
+          <div class="widget-box">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">點選目前步行獨立程度（FAC）檢視 SRRR3 標準化量測建議：</div>
+            <div class="chip-group">
+              <button class="choice-chip ${is02 ? "active" : ""}" type="button" data-fac="fac02">FAC 0–2（需身體協助或無法步行）</button>
+              <button class="choice-chip ${!is02 ? "active" : ""}" type="button" data-fac="fac35">FAC 3–5（可獨立步行，含監督）</button>
+            </div>
+            <div class="widget-result">
+              ${is02
+                ? `<p style="margin:0 0 6px;"><strong>共同核心：</strong>FMA-LE（下肢動作）、TIS（坐姿平衡）、Mini-BESTest、FAC。</p>
+                   <p style="margin:0 0 6px;color:var(--teal-dark);"><strong>FAC 0–2 建議：</strong>站姿平衡加測 <strong>BBS</strong>（涵蓋多種功能性平衡任務）；於標準化研究方案中，10MWT、6MWT 與 DGI 記為不可測試。</p>
+                   <p style="margin:0;font-size:13px;color:var(--ink-muted);">註：此為研究標準化共識流程，不代表 FAC ＜ 3 就不能在臨床進行步行訓練或其他適當步行評估。</p>`
+                : `<p style="margin:0 0 6px;"><strong>共同核心：</strong>FMA-LE（下肢動作）、TIS（坐姿平衡）、Mini-BESTest、FAC。</p>
+                   <p style="margin:0 0 6px;color:var(--teal-dark);"><strong>FAC 3–5 建議：</strong>依標準程序與安全條件納入 <strong>10MWT（步速）</strong>、<strong>6MWT（功能步行耐力，非純心肺測試）</strong>與 <strong>DGI（複雜步行）</strong>。</p>`
+              }
+            </div>
+          </div>
+
+          <h4>其他常用臨床評量工具與解讀界線</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>領域</th><th>常用工具</th><th>不能直接推論什麼</th></tr></thead>
+            <tbody>
+              <tr><td>肌力與出力</td><td>MMT、HHD、等速肌力儀、1RM、RFD/RTD</td><td>單一姿勢測值不等同真實生活整體移動能力或完整平衡反應。</td></tr>
+              <tr><td>起坐功能</td><td>5xSTS（五次坐站）</td><td>時間分數為綜合表現，無法單獨推論向心或離心肌力。</td></tr>
+              <tr><td>軀幹與坐姿</td><td>TCT、PASS、FIST</td><td>TCT 易達天花板；坐姿評量不代表完整站姿平衡。</td></tr>
+              <tr><td>多系統與感覺平衡</td><td>完整 BESTest（36 題）、mCTSIB</td><td>mCTSIB 無法單獨確立前庭或感覺病因；Mini-BESTest（2016 研究對象為健康高齡者）跌倒風險須綜合評估。</td></tr>
+              <tr><td>複雜移動、側推、忽略、頭暈與信心</td><td>FGA、TUG、SCP、Burke Lateropulsion、CBS、DHI、ABC、FES-I</td><td>SCP 不能單獨推定垂直感方向；DHI／ABC／FES-I 為主觀感受，不等同病因或客觀跌倒風險。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      `;
+    } else if (cur === "refs") {
+      const refs = [
+        ["Heart & Stroke Foundation of Canada (2025)", "官方指引", "CSBPR 7th ed. Section 4: Lower Extremity, Balance, Mobility & Aerobic Training", "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/4-lower-extremity-balance-mobility-and-aerobic-training", "阻力訓練、步行、平衡與有氧（至少8週、每週3次）核心依據。"],
+        ["European Stroke Organisation (2025)", "官方指引", "ESO Guideline on Motor Rehabilitation", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12098312/", "歐洲中風組織動作復健與高劑量任務訓練建議。"],
+        ["Intercollegiate Stroke Working Party (2023)", "官方指引", "National Clinical Guideline for Stroke (UK & Ireland)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11091392/", "多因素平衡評估、前庭轉介與共濟失調實證限制。"],
+        ["Noguchi KS et al. (2025, BJSM)", "系統性回顧／統合分析", "Prescribing strength training for stroke recovery", "https://pubmed.ncbi.nlm.nih.gov/39406459/", "肌力訓練可能改善步行與平衡（確定性極低至中等）。"],
+        ["Saunders DH et al. (2025, Cochrane)", "Cochrane 系統性回顧", "Resistance training for people with stroke", "https://pubmed.ncbi.nlm.nih.gov/40990154/", "支持增力，但對舒適步速改善很小或無明顯效果。"],
+        ["Dorsch S, Ada L, Alloggia D (2018)", "系統性回顧／統合分析", "Progressive resistance training increases strength after stroke", "https://pubmed.ncbi.nlm.nih.gov/29602748/", "增力大效果量（SMD 0.98），轉移至活動不確定（SMD 0.42）。"],
+        ["Ada L, Dorsch S, Canning CG (2006)", "系統性回顧", "Strengthening interventions increase strength and improve activity", "https://pubmed.ncbi.nlm.nih.gov/17132118/", "現有研究未顯示適當肌力訓練會普遍加重中風後痙攣。"],
+        ["Patten C, Lexell J, Brown HE (2004)", "機制綜述", "Weakness and strength training in persons with poststroke hemiplegia", "https://pubmed.ncbi.nlm.nih.gov/15543447/", "中風後無力之神經募集機制與功能影響。"],
+        ["Maffiuletti NA et al. (2016)", "生理與方法綜述", "Rate of force development: physiological and methodological considerations", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/", "RFD 生理機制、神經驅動與量測考量。"],
+        ["Hessel AL, Lindstedt SL, Nishikawa KC (2017)", "生理機制回顧", "Physiological Mechanisms of Eccentric Contraction (Titin)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5299520/", "離心收縮主動伸展張力、橫橋與 titin 機制。"],
+        ["Power Training on RTD Post Stroke (2023)", "單組前後測研究 (n=22)", "Effect of Power Training on Rate of Torque Development Post Stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10198926/", "支持功率訓練潛力之初步證據（無對照組）。"],
+        ["Thijs L et al. (2023, Cochrane)", "Cochrane 回顧 (68 試驗, n=2,585)", "Trunk training following stroke", "https://pubmed.ncbi.nlm.nih.gov/36864008/", "等劑量對照下改善軀幹／平衡／步行，但對 ADL 無明確額外效益。"],
+        ["Van Criekinge T et al. (2019)", "系統性回顧／統合分析", "Effectiveness of trunk training post-stroke (22 RCT, n=394)", "https://pubmed.ncbi.nlm.nih.gov/30791703/", "軀幹控制、站姿平衡與移動正向效果。"],
+        ["Physiotherapy of the Trunk Delphi (2025)", "國際專家共識", "Physiotherapy of the Trunk Related to Sitting Function After Stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018712/", "亞急性中風坐姿軀幹訓練強調雙足承重與整體協調。"],
+        ["Onursal Kılınç Ö et al. (2023)", "系統性回顧", "Trunk and lower extremity biomechanics during sit-to-stand after stroke", "https://pubmed.ncbi.nlm.nih.gov/35597449/", "坐到站軀幹與下肢多關節生物力學差異。"],
+        ["Franco J et al. (2024)", "動作生物力學研究", "Trunk biomechanical changes between STS and stand-to-sit in stroke", "https://pubmed.ncbi.nlm.nih.gov/37837316/", "直接比較坐到站與站到坐之軀幹力學差異。"],
+        ["Mao YR et al. (2018)", "運動學與動力學研究", "Five-phase sit-to-stand movement decomposition in subacute stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5879445/", "坐到站五時相耗時與患側膝力矩延遲實測。"],
+        ["Hof AL et al. (2005) / MoS Review (2023)", "生物力學綜述", "Extrapolated Center of Mass & Margin of Stability during walking", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842449/", "動態穩定須同時納入質心位置與速度。"],
+        ["Horak FB, Wrisley DM, Frank J (2009)", "理論與評量研究", "The Balance Evaluation Systems Test (BESTest)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2676433/", "平衡控制六大系統理論與評量架構。"],
+        ["Edlow JA et al. (2023)", "急診臨床指引", "GRACE-3: Acute dizziness and vertigo in the emergency department", "https://pubmed.ncbi.nlm.nih.gov/37166022/", "Timing and Triggers、後循環中風紅旗與 HINTS 訓練要求。"],
+        ["Hall CD et al. (2022)", "APTA 臨床實務指引", "Vestibular Rehabilitation for Peripheral Vestibular Hypofunction", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920012/", "周邊前庭低下指引（未必直接適用中樞前庭障礙）。"],
+        ["Meng LJ et al. (2023)", "系統性回顧／統合分析", "Vestibular rehabilitation therapy on balance and gait post-stroke (15 RCT)", "https://pubmed.ncbi.nlm.nih.gov/37626339/", "支持前庭復健改善中風後平衡與部分步態。"],
+        ["VRT & DTT Meta-Analysis (2025, JAHA)", "系統性回顧 (11 篇, n=509)", "Impact of Vestibular Rehabilitation and Dual-Task Training Post-Stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12229107/", "統合分析 10 篇 (n=413) VRT 平衡 SMD 0.64，但介入混合且最佳劑量未定。"],
+        ["Karnath HO, Ferber S, Dichgans J (2000)", "經典機制研究", "The origin of contraversive pushing", "https://pubmed.ncbi.nlm.nih.gov/11087771/", "5 位嚴重側推患者向非偏癱側傾約 18° 時感覺直立，SVV 未受損。"],
+        ["Lateropulsion & Verticality Review (2022)", "系統性回顧", "Lateropulsion with active pushing: link with lesion & verticality", "https://pubmed.ncbi.nlm.nih.gov/35102816/", "指出側推患者 SVV／SPV 偏移方向與幅度研究結果不一致。"],
+        ["Nolan J, Godecke E, Singer B (2023)", "國際 Delphi 專家共識", "Post-stroke lateropulsion: clinical management consensus", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492423/", "側推行為定義、多感覺提示與安全支持共識。"],
+        ["Liu KPY et al. (2019)", "系統性回顧／統合分析", "Rehabilitative Interventions for USN and Hemianopia Poststroke", "https://pubmed.ncbi.nlm.nih.gov/31030733/", "活動導向視覺掃描正向視覺結果主見於偏盲，視動／追蹤涉空間忽略。"],
+        ["Longley V et al. (2021, Cochrane)", "Cochrane 回顧 (65 試驗, n=1,951)", "Non-pharmacological interventions for spatial neglect", "https://pubmed.ncbi.nlm.nih.gov/34196963/", "對空間忽略介入能否產生持久 ADL 改善仍缺確定結論。"],
+        ["Li S, Francisco GE, Zhou P (2018)", "機制觀點文章", "Post-stroke Hemiplegic Gait: New Perspective and Insights", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6088193/", "偏癱步態之無力、痙攣與動作模組簡化交互作用。"],
+        ["Krajewski KT et al. (2025)", "敘事回顧", "Mechanisms of Post-Stroke Stiff-Knee Gait", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12187528/", "僵硬膝步態涉及過度活化、協調、推進與肢段力矩等多重機制。"],
+        ["Johnston TE et al. (2021)", "APTA 臨床實務指引", "Clinical Practice Guideline for AFO and FES Post-Stroke", "https://pubmed.ncbi.nlm.nih.gov/33675603/", "AFO 與 FES 臨床選擇與個別化依據。"],
+        ["AFO Gait Stability Study (2023)", "重複量測實驗研究 (n=32)", "Effects of ankle-foot orthoses on post-stroke gait stability", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/", "AFO 改善重度踝障礙穩定度，輕度者可能增健側步長變異。"],
+        ["van de Port IGL et al. (2008)", "三年橫斷面研究 (n=102)", "Community ambulation in chronic stroke and gait speed", "https://pubmed.ncbi.nlm.nih.gov/18176733/", "社區步行受平衡、動作、耐力與輔具顯著影響，非單憑步速決定。"],
+        ["Bowden MG et al. (2008)", "效度驗證研究", "Validation of a Speed-Based Classification System Post-Stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2587153/", "Perry 步速分層研究參考基準。"],
+        ["World Health Organization (2023)", "國際官方指引", "Wheelchair provision guidelines", "https://www.who.int/publications/i/item/9789240074521", "輪椅個別評估、選擇、適配、訓練與追蹤。"],
+        ["Manual Wheelchair Propulsion Study (2022)", "多中心觀察研究 (n=74)", "Wheelchair propulsion physical activity & FIM recovery", "https://pubmed.ncbi.nlm.nih.gov/33026844/", "推進距離與 FIM 恢復相關（觀察設計、信賴區間寬，非因果）。"],
+        ["Mountain AD et al. (2010)", "無對照先導研究 (n=10)", "Ability of people with stroke to learn powered wheelchair skills", "https://pubmed.ncbi.nlm.nih.gov/20382293/", "WST-P 通過率提升，但樣本小無對照。"],
+        ["Hornby TG et al. (2020)", "APTA 臨床實務指引", "Clinical Practice Guideline to Improve Locomotor Function", "https://pubmed.ncbi.nlm.nih.gov/31834165/", "發病逾 6 個月具步行能力者採中高強度任務特定步行。"],
+        ["MacKay-Lyons M et al. (2020)", "最佳實踐建議", "AEROBICS 2019 Update: Aerobic Exercise After Stroke", "https://pubmed.ncbi.nlm.nih.gov/31596465/", "中風有氧篩檢、強度、漸進與安全監測建議。"],
+        ["Mehrholz J et al. (2025, Cochrane)", "Cochrane 回顧 (101 試驗, n=4,224)", "Electromechanical-assisted training for walking after stroke", "https://pubmed.ncbi.nlm.nih.gov/40365867/", "獨立步行 OR 1.65，步速 +0.05 m/s、6MWT +11 m、無明確亞組差異。"],
+        ["French B et al. (2016, Cochrane)", "Cochrane 系統性回顧", "Repetitive task training for improving functional ability", "https://pubmed.ncbi.nlm.nih.gov/27841442/", "主動重複任務訓練改善步行距離、步速與坐到站。"],
+        ["Scrivener K et al. (2020)", "系統性回顧／統合分析", "Bobath therapy vs task-specific training for lower limb", "https://pubmed.ncbi.nlm.nih.gov/33069609/", "任務特異性訓練下肢活動成果優於 Bobath（SMD 0.48）。"],
+        ["PNF in Chronic Stroke (2022)", "系統性回顧／統合分析", "Proprioceptive neuromuscular facilitation in chronic stroke", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225353/", "支持改善慢性中風部分平衡與步態潛力（須留意異質性）。"],
+        ["CMDT Meta-Analysis (2024)", "統合分析 (17 RCT, n=751)", "Cognitive-motor dual-task training on gait and balance", "https://pubmed.ncbi.nlm.nih.gov/39716165/", "BBS 可能改善（MD 4.26），TUG 與步速無顯著，確定性極低至低。"],
+        ["Van Criekinge T et al. (2024)", "SRRR3 國際專家共識", "Standardized measurement of balance and mobility post-stroke", "https://pubmed.ncbi.nlm.nih.gov/37824730/", "推薦八項核心評量工具與 FAC 分流。"],
+        ["Kleim JA, Jones TA (2008)", "神經可塑性綜述", "Principles of experience-dependent neural plasticity", "https://pubmed.ncbi.nlm.nih.gov/18230848/", "十項經驗依賴性神經可塑性原則。"]
+      ];
+      body = `
+        <div class="card" id="e-refs-all">
+          <div class="card-head">
+            <div>
+              <div class="tier-row">${tierBadge("evid", "獨立可追溯文獻庫")}</div>
+              <h3>臨床指引、系統性回顧與研究來源（共 ${refs.length} 筆獨立文獻）</h3>
+            </div>
+            ${saveButtonHtml("e-refs-all", "完整獨立文獻與指引庫", "evidence", "refs")}
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>作者／機構與年份</th><th>類型</th><th>文獻標題與來源連結</th><th>支持之核心內容與限制</th></tr></thead>
+            <tbody>
+              ${refs.map(r => `<tr><td><strong>${r[0]}</strong></td><td style="white-space:nowrap;">${r[1]}</td><td><a href="${r[3]}" target="_blank" rel="noopener">${r[2]}</a></td><td>${r[4]}</td></tr>`).join("")}
+            </tbody>
+          </table></div>
+          <p style="font-size:13px;color:var(--ink-muted);margin-top:12px;">基礎動作科學教材參考：Neumann DA《Kinesiology of the Musculoskeletal System》與 Shumway-Cook A &amp; Woollacott MH《Motor Control》。</p>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>專業依據｜這些方法的實證與評量依據是什麼？</h2>
+        <p>整理八大治療取向、輔具與復健科技實證限制、SRRR3 八項核心評量與 46 筆獨立可追溯文獻。</p>
+      </div>
+      <div class="subtab-bar">
+        ${tabs.map(t => `<button class="subtab-btn ${cur === t.id ? "active" : ""}" type="button" data-sub-tab="evidence" data-sub-val="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${body}
+    `;
+  }
+
+  function updateDtcCalc() {
+    const typeEl = document.getElementById("dtcType");
+    if (!typeEl) return;
+    const type = typeEl.value;
+    const msRaw = document.getElementById("mSingle").value.trim();
+    const mdRaw = document.getElementById("mDual").value.trim();
+    const csRaw = document.getElementById("cSingle").value.trim();
+    const cdRaw = document.getElementById("cDual").value.trim();
+
+    const ms = Number(msRaw), md = Number(mdRaw), cs = Number(csRaw), cd = Number(cdRaw);
+    const mTile = document.getElementById("mDtcTile");
+    const cTile = document.getElementById("cDtcTile");
+    const mOut = document.getElementById("mDtcOut");
+    const cOut = document.getElementById("cDtcOut");
+    const mNote = document.getElementById("mDtcNote");
+    const cNote = document.getElementById("cDtcNote");
+
+    if (msRaw === "" || mdRaw === "" || !isFinite(ms) || !isFinite(md) || ms <= 0 || md < 0) {
+      mTile.classList.add("error");
+      mOut.textContent = "無法計算";
+      mNote.textContent = "基準須大於 0，且不可輸入空白或負數";
+    } else {
+      mTile.classList.remove("error");
+      const mVal = type === "higher" ? ((ms - md) / ms) * 100 : ((md - ms) / ms) * 100;
+      mOut.textContent = `${mVal.toFixed(1)}%`;
+      mNote.textContent = mVal > 0 ? "正值：雙重任務下動作表現下降" : "負值或零：雙重任務下動作表現維持或提升";
+    }
+
+    if (csRaw === "" || cdRaw === "" || !isFinite(cs) || !isFinite(cd) || cs <= 0 || cd < 0) {
+      cTile.classList.add("error");
+      cOut.textContent = "無法計算";
+      cNote.textContent = "基準須大於 0，且不可輸入空白或負數";
+    } else {
+      cTile.classList.remove("error");
+      const cVal = ((cs - cd) / cs) * 100;
+      cOut.textContent = `${cVal.toFixed(1)}%`;
+      cNote.textContent = cVal > 0 ? "正值：雙重任務下認知表現下降" : "負值或零：雙重任務下認知表現維持或提升";
+    }
+  }
+
+  function updateHrrCalc() {
+    const ageEl = document.getElementById("hrrAge");
+    if (!ageEl) return;
+    const ageRaw = ageEl.value.trim();
+    const restRaw = document.getElementById("hrrRest").value.trim();
+    const testMaxRaw = document.getElementById("hrrTestMax").value.trim();
+    const pct = Number(document.getElementById("hrrPct").value);
+    document.getElementById("hrrPctVal").textContent = `${pct}%`;
+
+    const maxTile = document.getElementById("hrrMaxTile");
+    const targetTile = document.getElementById("hrrTargetTile");
+    const maxOut = document.getElementById("hrrMaxOut");
+    const maxSrc = document.getElementById("hrrMaxSrc");
+    const targetOut = document.getElementById("hrrTargetOut");
+    const zoneEl = document.getElementById("hrrZone");
+
+    const age = Number(ageRaw);
+    const rest = Number(restRaw);
+    const hasTestMax = testMaxRaw !== "";
+    const testMax = Number(testMaxRaw);
+
+    if (restRaw === "" || !isFinite(rest) || rest < 30 || rest > 160) {
+      maxTile.classList.add("error"); targetTile.classList.add("error");
+      maxOut.textContent = "無法計算"; maxSrc.textContent = "請輸入合理安靜心率（30–160 bpm）";
+      targetOut.textContent = "無法計算"; zoneEl.textContent = "安靜心率數值無效";
+      return;
+    }
+
+    let maxHr = NaN;
+    if (hasTestMax) {
+      if (!isFinite(testMax) || testMax < 60 || testMax > 230) {
+        maxTile.classList.add("error"); targetTile.classList.add("error");
+        maxOut.textContent = "無法計算"; maxSrc.textContent = "實測最大心率須介於 60–230 bpm";
+        targetOut.textContent = "無法計算"; zoneEl.textContent = "實測最大心率數值無效";
+        return;
+      }
+      maxHr = testMax;
+    } else {
+      if (ageRaw === "" || !isFinite(age) || age < 18 || age > 110) {
+        maxTile.classList.add("error"); targetTile.classList.add("error");
+        maxOut.textContent = "無法計算"; maxSrc.textContent = "請輸入合理年齡（18–110 歲）";
+        targetOut.textContent = "無法計算"; zoneEl.textContent = "年齡數值無效";
+        return;
+      }
+      maxHr = 220 - age;
+    }
+
+    if (maxHr <= rest) {
+      maxTile.classList.add("error"); targetTile.classList.add("error");
+      maxOut.textContent = `${Math.round(maxHr)} bpm`; maxSrc.textContent = "最大心率不得低於或等於安靜心率";
+      targetOut.textContent = "無法計算"; zoneEl.textContent = "請檢查實測最大心率與安靜心率輸入";
+      return;
+    }
+
+    maxTile.classList.remove("error"); targetTile.classList.remove("error");
+    const target = Math.round(rest + (maxHr - rest) * (pct / 100));
+    maxOut.textContent = `${Math.round(maxHr)} bpm`;
+    maxSrc.textContent = hasTestMax ? "採用實測最大心率" : "粗估（220 − 年齡）";
+    targetOut.textContent = `${target} bpm`;
+    zoneEl.textContent = pct < 40 ? "輕度區間（<40% HRR）" : pct <= 60 ? "中度區間（40–60% HRR）" : "高度區間（>60% HRR，須醫療評估）";
+  }
+
+  function syncSaveButtons() {
+    document.querySelectorAll("[data-save-id]").forEach(btn => {
+      const id = btn.getAttribute("data-save-id");
+      const isSaved = state.saved.some(x => x.id === id);
+      btn.classList.toggle("saved", isSaved);
+      btn.textContent = isSaved ? "★ 已加入複習" : "☆ 加入複習";
+    });
+  }
+
+  function renderDrawer() {
+    document.getElementById("savedCount").textContent = String(state.saved.length);
+    const listEl = document.getElementById("savedList");
+    if (!state.saved.length) {
+      listEl.innerHTML = `<p style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 12px;">尚未加入重點項目。點選任一知識卡右上角的「☆ 加入複習」即可快速收藏。</p>`;
+    } else {
+      listEl.innerHTML = state.saved.map(item => `
+        <div class="saved-item">
+          <div>
+            <button class="saved-item-link" type="button" data-drawer-jump-id="${item.id}">${item.title}</button>
+            <span class="saved-item-meta">${TAB_LABELS[item.tab] || item.tab}</span>
+          </div>
+          <button class="remove-item-btn" type="button" data-remove-id="${item.id}">移除</button>
+        </div>
+      `).join("");
+    }
+    const notesEl = document.getElementById("freeNotes");
+    if (notesEl.value !== state.notes) notesEl.value = state.notes;
+    const clearBtn = document.getElementById("clearNotesBtn");
+    clearBtn.textContent = state.confirmClear ? "再次點擊確認清空" : "清空全部";
+    clearBtn.classList.toggle("confirming", state.confirmClear);
+  }
+
+  function render() {
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === state.tab);
+    });
+    const root = document.getElementById("appRoot");
+    if (state.tab === "home") root.innerHTML = renderHome();
+    else if (state.tab === "understand") root.innerHTML = renderUnderstand();
+    else if (state.tab === "mobility") root.innerHTML = renderMobility();
+    else if (state.tab === "training") root.innerHTML = renderTraining();
+    else if (state.tab === "evidence") root.innerHTML = renderEvidence();
+
+    updateDtcCalc();
+    updateHrrCalc();
+    renderDrawer();
+  }
+
+  function openDrawer() {
+    document.getElementById("drawerBackdrop").classList.add("open");
+    document.getElementById("drawerPanel").classList.add("open");
+  }
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop").classList.remove("open");
+    document.getElementById("drawerPanel").classList.remove("open");
+    state.confirmClear = false;
+    renderDrawer();
+  }
+
+  document.addEventListener("toggle", function(e) {
+    if (e.target && e.target.tagName === "DETAILS" && e.target.id) {
+      state.openAcc[e.target.id] = e.target.open;
+    }
+  }, true);
+
+  document.addEventListener("click", function(e) {
+    const t = e.target.closest("button, [data-nav-tab], #brandHome");
+    if (!t) return;
+
+    if (t.id === "brandHome") { navigate("home"); return; }
+    if (t.id === "mobileMenuBtn") { document.getElementById("mobileNavPanel").classList.toggle("open"); return; }
+    if (t.id === "openDrawerBtn") { openDrawer(); return; }
+    if (t.id === "closeDrawerBtn") { closeDrawer(); return; }
+
+    if (t.id === "returnBtn") {
+      const prev = state.historyStack.pop();
+      if (!state.historyStack.length) document.getElementById("returnBar").classList.remove("visible");
+      if (prev) {
+        state.tab = prev.tab;
+        state.sub = Object.assign({}, prev.sub);
+        state.trainDir = prev.trainDir;
+        state.trunkGoal = prev.trunkGoal;
+        state.gradeTask = prev.gradeTask;
+        state.gradeAdj = prev.gradeAdj;
+        state.dtMotor = prev.dtMotor;
+        state.dtCog = prev.dtCog;
+        state.dtMode = prev.dtMode;
+        state.facLevel = prev.facLevel;
+        state.openAcc = Object.assign({}, prev.openAcc);
+        render();
+        window.scrollTo({ top: prev.scrollY || 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (t.hasAttribute("data-tab")) { navigate(t.getAttribute("data-tab")); return; }
+    if (t.hasAttribute("data-nav-tab")) { navigate(t.getAttribute("data-nav-tab"), t.getAttribute("data-nav-sub")); return; }
+    if (t.hasAttribute("data-sub-tab")) { state.sub[t.getAttribute("data-sub-tab")] = t.getAttribute("data-sub-val"); render(); return; }
+    if (t.hasAttribute("data-jump-tab")) {
+      navigate(t.getAttribute("data-jump-tab"), t.getAttribute("data-jump-sub"), {
+        pushReturn: true,
+        label: t.getAttribute("data-jump-label"),
+        trainDir: t.getAttribute("data-jump-dir") || "",
+        gradeTask: t.getAttribute("data-jump-task") || "",
+        anchor: t.getAttribute("data-jump-anchor") || ""
+      });
+      return;
+    }
+    if (t.hasAttribute("data-drawer-jump-id")) {
+      const item = state.saved.find(x => x.id === t.getAttribute("data-drawer-jump-id"));
+      closeDrawer();
+      if (item) {
+        navigate(item.tab, item.sub, {
+          trainDir: item.trainDir || "",
+          anchor: item.anchor || item.id
+        });
+      }
+      return;
+    }
+    if (t.hasAttribute("data-train-dir")) { state.trainDir = t.getAttribute("data-train-dir"); render(); return; }
+    if (t.hasAttribute("data-trunk-goal")) { state.trunkGoal = t.getAttribute("data-trunk-goal"); render(); return; }
+    if (t.hasAttribute("data-reach-p")) { state.reachPosture = t.getAttribute("data-reach-p"); render(); return; }
+    if (t.hasAttribute("data-reach-d")) { state.reachDir = t.getAttribute("data-reach-d"); render(); return; }
+    if (t.hasAttribute("data-grade-task")) { state.gradeTask = t.getAttribute("data-grade-task"); state.gradeAdj = "height"; render(); return; }
+    if (t.hasAttribute("data-grade-adj")) { state.gradeAdj = t.getAttribute("data-grade-adj"); render(); return; }
+    if (t.hasAttribute("data-dt-motor")) { state.dtMotor = t.getAttribute("data-dt-motor"); render(); return; }
+    if (t.hasAttribute("data-dt-mode")) { state.dtMode = t.getAttribute("data-dt-mode"); render(); return; }
+    if (t.hasAttribute("data-dt-cog")) { state.dtCog = t.getAttribute("data-dt-cog"); render(); return; }
+    if (t.hasAttribute("data-fac")) { state.facLevel = t.getAttribute("data-fac"); render(); return; }
+
+    if (t.hasAttribute("data-save-id")) {
+      const id = t.getAttribute("data-save-id");
+      const idx = state.saved.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        state.saved.splice(idx, 1);
+        showToast("已從重點複習移除");
+      } else {
+        state.saved.push({
+          id,
+          title: t.getAttribute("data-save-title"),
+          tab: t.getAttribute("data-save-tab"),
+          sub: t.getAttribute("data-save-sub"),
+          trainDir: t.getAttribute("data-save-dir") || "",
+          anchor: t.getAttribute("data-save-anchor") || id
+        });
+        showToast("已加入重點複習");
+      }
+      saveStorage();
+      syncSaveButtons();
+      renderDrawer();
+      return;
+    }
+
+    if (t.hasAttribute("data-remove-id")) {
+      const id = t.getAttribute("data-remove-id");
+      state.saved = state.saved.filter(x => x.id !== id);
+      saveStorage();
+      syncSaveButtons();
+      renderDrawer();
+      return;
+    }
+
+    if (t.id === "clearNotesBtn") {
+      if (!state.confirmClear) { state.confirmClear = true; renderDrawer(); }
+      else {
+        state.saved = [];
+        state.notes = "";
+        state.confirmClear = false;
+        saveStorage();
+        syncSaveButtons();
+        renderDrawer();
+        showToast("已清空全部複習筆記");
+      }
+      return;
+    }
+
+    if (t.id === "copyNotesBtn") {
+      const lines = ["【中風移動能力與姿勢控制知識庫｜重點複習】"];
+      if (state.saved.length) {
+        lines.push("已收藏主題：");
+        state.saved.forEach((s, i) => lines.push(`${i + 1}. ${s.title}`));
+      }
+      if (state.notes.trim()) lines.push("", "隨手補充：", state.notes.trim());
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已複製重點文字")).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+      return;
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("已複製重點文字"); } catch (e) { showToast("請手動複製"); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+  document.getElementById("freeNotes").addEventListener("input", function(e) {
+    state.notes = e.target.value;
+    saveStorage();
+  });
+  document.addEventListener("input", function(e) {
+    if (["mSingle", "mDual", "cSingle", "cDual"].includes(e.target.id)) updateDtcCalc();
+    if (["hrrAge", "hrrRest", "hrrTestMax", "hrrPct"].includes(e.target.id)) updateHrrCalc();
+  });
+  document.addEventListener("change", function(e) {
+    if (e.target.id === "dtcType") updateDtcCalc();
+  });
+
+  loadStorage();
+  render();
+})();
+</script>
+</body>
+</html>
